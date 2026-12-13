@@ -1,6 +1,13 @@
 // All facts on the personal brand site live here, so they are easy to check and edit.
 // Keep every line true: no invented reviews, client numbers or results.
 
+export const images = {
+  // Confirm with Sahawat that this photo is of him before calling it his photo anywhere.
+  crossingGuard: { src: "/site/crossing-guard.jpg", alt: "A crossing guard in an orange vest holding a stop sign at a crosswalk" },
+  crossing: { src: "/site/crossing.jpg", alt: "A person walking across a city crosswalk at sunset" },
+  workspace: { src: "/site/workspace.jpg", alt: "A laptop on a wooden desk in front of a pinboard" },
+};
+
 export const person = {
   name: "Sahawat Nilwatcharamanee",
   shortName: "Sahawat",
@@ -22,6 +29,7 @@ export const offers = [
     title: "In-person personal training",
     where: "Ottawa",
     status: "Setting up now",
+    image: { src: "/site/training.jpg", alt: "A man doing a barbell squat in a gym" },
     body:
       "Strength training built around how you move, what hurts and what you want to keep doing for decades. I'm arranging gym space in Ottawa now. Write to me and you'll be first to hear when sessions open.",
     cta: { label: "Ask about training", href: "/contact" },
@@ -30,6 +38,7 @@ export const offers = [
     title: "Health coaching",
     where: "Online",
     status: "Open now",
+    image: { src: "/site/coaching.jpg", alt: "A person sitting quietly on a mountain top at sunset" },
     body:
       "Small, steady changes to food, sleep, movement and stress, one at a time, so they actually stick.",
     cta: { label: "Ask about coaching", href: "/contact" },
@@ -38,6 +47,7 @@ export const offers = [
     title: "Glute Longevity program",
     where: "Online, 6 weeks",
     status: "Applications open",
+    image: { src: "/site/crossing.jpg", alt: "A person walking across a city crosswalk at sunset" },
     body:
       "A six-week strength program for the hips, posture and power you need as you age, with every movement demonstrated.",
     cta: { label: "See the program", href: "/glute" },

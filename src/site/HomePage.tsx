@@ -1,12 +1,13 @@
 import { Link } from "react-router-dom";
 import Layout, { Stripes } from "./Layout";
-import { offers, person, projects } from "./content";
+import { images, offers, person, projects } from "./content";
 
 export default function HomePage() {
   return (
     <Layout>
       {/* Hero */}
-      <section className="max-w-site mx-auto px-6 md:px-12 pt-16 pb-20 md:pt-28 md:pb-28">
+      <section className="max-w-site mx-auto px-6 md:px-12 pt-16 pb-20 md:pt-24 md:pb-28 grid lg:grid-cols-[3fr_2fr] gap-12 items-center">
+        <div>
         <Stripes className="mb-8" />
         <p className="eyebrow mb-5">{person.name} · {person.place}</p>
         <h1 className="font-display text-5xl md:text-7xl text-ink leading-[1.05] max-w-4xl">
@@ -25,12 +26,21 @@ export default function HomePage() {
             Read my story
           </Link>
         </div>
+        </div>
+        <img
+          src={images.crossingGuard.src}
+          alt={images.crossingGuard.alt}
+          className="w-full aspect-[4/5] object-cover object-[45%_50%] rounded-sm shadow-lg"
+        />
       </section>
 
       {/* Short story */}
       <section className="bg-card border-y border-border">
         <div className="max-w-site mx-auto px-6 md:px-12 py-20 grid md:grid-cols-[1fr_2fr] gap-10">
-          <p className="eyebrow">Why prevention</p>
+          <div>
+            <p className="eyebrow mb-6">Why prevention</p>
+            <img src={images.crossing.src} alt={images.crossing.alt} className="w-full aspect-video object-cover rounded-sm" loading="lazy" />
+          </div>
           <div className="space-y-5 text-lg text-ink/85 leading-relaxed max-w-prose2">
             <p>
               Medicine trained me to treat illness once it arrives. I'd rather help people before it
@@ -54,11 +64,14 @@ export default function HomePage() {
         <h2 className="font-display text-3xl md:text-4xl text-ink mb-10">Three ways to work together</h2>
         <div className="grid md:grid-cols-3 gap-6">
           {offers.map((o) => (
-            <div key={o.title} className="bg-white/60 border border-border rounded-sm p-7 flex flex-col">
+            <div key={o.title} className="bg-white/60 border border-border rounded-sm overflow-hidden flex flex-col">
+              <img src={o.image.src} alt={o.image.alt} className="w-full h-44 object-cover" loading="lazy" />
+              <div className="p-7 flex flex-col flex-1">
               <p className="text-xs uppercase tracking-widest2 text-muted mb-3">{o.where} · {o.status}</p>
               <h3 className="font-display text-2xl text-ink mb-3">{o.title}</h3>
               <p className="text-muted leading-relaxed flex-1">{o.body}</p>
               <a href={o.cta.href} className="mt-6 text-forest font-medium hover:underline">{o.cta.label} →</a>
+              </div>
             </div>
           ))}
         </div>

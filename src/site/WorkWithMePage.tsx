@@ -13,6 +13,7 @@ export default function WorkWithMePage() {
         {offers.map((o) => (
           <div key={o.title} className="bg-white/60 border border-border rounded-sm p-8 md:p-10 grid md:grid-cols-[1fr_2fr] gap-6">
             <div>
+              <img src={o.image.src} alt={o.image.alt} className="w-full aspect-video object-cover rounded-sm mb-5" loading="lazy" />
               <p className="text-xs uppercase tracking-widest2 text-muted mb-2">{o.where}</p>
               <h2 className="font-display text-3xl text-ink">{o.title}</h2>
               <p className="mt-3 inline-block text-xs font-medium px-3 py-1 rounded-full bg-forest-light text-forest">{o.status}</p>
