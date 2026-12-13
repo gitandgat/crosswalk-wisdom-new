@@ -31,8 +31,8 @@ const INTRO_VIDEO_ID = "pvKWD6O2_mY"; // Glute Longevity intro v2 (unlisted)
 const PILLARS = [
   {
     icon: Stethoscope,
-    label: "Built by a physician",
-    text: "A clinical lens on movement, not generic fitness advice.",
+    label: "MD-trained coach",
+    text: "Grounded in anatomy and NASM training, not generic fitness advice.",
   },
   {
     icon: HeartPulse,
@@ -235,7 +235,7 @@ export default function GluteLandingPage() {
             <motion.div {...reveal(0)} className="mb-6 flex items-center gap-3">
               <TealRule />
               <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[#9ca3af]">
-                A 6-week protocol from a former physician
+                A 6-week program from an MD-trained coach
               </p>
             </motion.div>
 
@@ -298,23 +298,23 @@ export default function GluteLandingPage() {
             <motion.div {...reveal(0)}>
               <TealRule />
               <h2 id="authority-heading" className="font-body mt-5 text-3xl font-bold md:text-4xl">
-                Why a physician built a glute program
+                Why I built a glute program
               </h2>
             </motion.div>
             <motion.div {...reveal(0.1)} className="space-y-5 text-[#c7cad1]">
               <p>
-                I'm Sahawat — a former physician. I got tired of watching capable people accept
+                I'm Sahawat, MD-trained and a NASM-certified personal trainer. I got tired of watching capable people accept
                 decline as inevitable, when the real problem was almost always the same:
                 weak, dormant glutes quietly stealing their strength, posture, and confidence.
               </p>
               <p>
                 The usual "glute work" never fixes it because it's built for the mirror, not for
-                the decades ahead. So I built the protocol I'd give a patient — progressive,
+                the decades ahead. So I built a protocol that's progressive,
                 joint-friendly, and demonstrated clearly enough that you never wonder if you're
                 doing it right.
               </p>
               <p className="font-semibold text-white">
-                — Sahawat, Former Physician · Founder, Glute Longevity
+                — Sahawat · MD-trained, NASM CPT · Founder, Glute Longevity
               </p>
             </motion.div>
           </div>
@@ -593,7 +593,7 @@ export default function GluteLandingPage() {
           We respect your privacy and never share your email. You can unsubscribe at any time.
         </p>
         <p className="mt-3 text-xs text-[#6b7280]">
-          Glute Longevity · A Crosswalk Wisdom brand · Built by Sahawat, former physician
+          Glute Longevity · A Crosswalk Wisdom brand · Built by Sahawat, MD-trained coach
         </p>
       </footer>
     </div>

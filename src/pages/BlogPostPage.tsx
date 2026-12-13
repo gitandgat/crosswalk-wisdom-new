@@ -5,6 +5,7 @@ import ReactMarkdown from "react-markdown";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import { posts, type Category } from "../data/posts";
+import { featuredPostSlugs } from "../site/content";
 
 const categoryColor: Record<Category, string> = {
   "Burnout & Identity": "bg-ink text-parchment",
@@ -19,10 +20,10 @@ export default function BlogPostPage() {
   const { slug } = useParams();
   const post = posts.find((p) => p.slug === slug);
 
-  if (!post) return <Navigate to="/blog" replace />;
+  if (!post) return <Navigate to="/writing" replace />;
 
   const related = posts
-    .filter((p) => p.slug !== post.slug && p.category === post.category)
+    .filter((p) => p.slug !== post.slug && featuredPostSlugs.includes(p.slug))
     .slice(0, 2);
 
   return (
@@ -51,7 +52,7 @@ export default function BlogPostPage() {
           className="mb-10"
         >
           <Link
-            to="/blog"
+            to="/writing"
             className="inline-flex items-center gap-2 font-body text-sm text-muted hover:text-forest transition-colors"
           >
             <ArrowLeft size={14} />
@@ -175,24 +176,21 @@ export default function BlogPostPage() {
           <p className="eyebrow mb-3">Written by</p>
           <p className="font-display text-xl text-ink mb-2">Sahawat Nilwatcharamanee</p>
           <p className="font-body text-sm text-charcoal leading-relaxed mb-5">
-            Healthcare professional turned coach. Founder of Crosswalk Wisdom.
-            I help burned-out clinicians figure out who they are beyond their
-            title — and find the courage to cross.
+            MD-trained personal trainer and health coach in Ottawa. I help people
+            build the strength and habits that keep them well.
           </p>
           <div className="flex flex-wrap gap-3">
-            <a
-              href="https://fear-audit.vercel.app"
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              to="/work-with-me"
               className="font-body text-sm font-medium px-5 py-2.5 bg-forest text-parchment rounded-sm hover:bg-forest-mid transition-colors"
             >
-              Take the Fear Audit →
-            </a>
+              Work with me →
+            </Link>
             <Link
-              to="/start"
+              to="/contact"
               className="font-body text-sm font-medium px-5 py-2.5 bg-transparent text-forest border border-forest rounded-sm hover:bg-forest hover:text-parchment transition-colors"
             >
-              Join the community
+              Get in touch
             </Link>
           </div>
         </div>
