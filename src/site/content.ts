@@ -2,7 +2,7 @@
 // Keep every line true: no invented reviews, client numbers or results.
 
 export const images = {
-  // Confirm with Sahawat that this photo is of him before calling it his photo anywhere.
+  // Not used on the draft pages: Sahawat's own photo goes where PhotoPlaceholder stands.
   crossingGuard: { src: "/site/crossing-guard.jpg", alt: "A crossing guard in an orange vest holding a stop sign at a crosswalk" },
   crossing: { src: "/site/crossing.jpg", alt: "A person walking across a city crosswalk at sunset" },
   workspace: { src: "/site/workspace.jpg", alt: "A laptop on a wooden desk in front of a pinboard" },
@@ -92,9 +92,9 @@ export const projects: Project[] = [
 ];
 
 // Posts from src/data/posts.ts shown on the Writing page, in this order.
+// Posts that quote figures nobody has checked yet stay hidden until they are verified:
+// training-for-the-marginal-decade, longevity-mindset.
 export const featuredPostSlugs = [
-  "training-for-the-marginal-decade",
-  "longevity-mindset",
   "burnout-habits-stop",
   "everyone-elses-safe-place",
   "dream-big-do-nothing-neuroscience",

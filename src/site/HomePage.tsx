@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import Layout, { Stripes } from "./Layout";
+import Layout, { PhotoPlaceholder, Stripes } from "./Layout";
 import { images, offers, person, projects } from "./content";
 
 export default function HomePage() {
@@ -27,11 +27,7 @@ export default function HomePage() {
           </Link>
         </div>
         </div>
-        <img
-          src={images.crossingGuard.src}
-          alt={images.crossingGuard.alt}
-          className="w-full aspect-[4/5] object-cover object-[45%_50%] rounded-sm shadow-lg"
-        />
+        <PhotoPlaceholder className="shadow-lg" />
       </section>
 
       {/* Short story */}

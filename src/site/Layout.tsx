@@ -35,3 +35,17 @@ export function PageHeader({ eyebrow, title, intro }: { eyebrow: string; title: 
     </section>
   );
 }
+
+// Marks where Sahawat's own photo goes. Swap for an <img> once he sends one.
+export function PhotoPlaceholder({ className = "" }: { className?: string }) {
+  return (
+    <div
+      role="img"
+      aria-label="Photo of Sahawat coming soon"
+      className={`w-full aspect-[4/5] rounded-sm border-2 border-dashed border-forest/40 bg-forest-light flex flex-col items-center justify-center text-center p-8 ${className}`}
+    >
+      <p className="font-display text-2xl text-forest">Your photo goes here</p>
+      <p className="mt-2 text-sm text-forest/80 max-w-[16rem]">A clear, friendly photo of you, ideally training someone or at the gym.</p>
+    </div>
+  );
+}

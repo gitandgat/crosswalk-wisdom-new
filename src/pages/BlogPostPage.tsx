@@ -20,7 +20,8 @@ export default function BlogPostPage() {
   const { slug } = useParams();
   const post = posts.find((p) => p.slug === slug);
 
-  if (!post) return <Navigate to="/writing" replace />;
+  // Only posts listed on the Writing page are shown; the rest stay hidden until checked.
+  if (!post || !featuredPostSlugs.includes(post.slug)) return <Navigate to="/writing" replace />;
 
   const related = posts
     .filter((p) => p.slug !== post.slug && featuredPostSlugs.includes(p.slug))

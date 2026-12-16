@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
-import Layout, { PageHeader } from "./Layout";
-import { credentials, images } from "./content";
+import Layout, { PageHeader, PhotoPlaceholder } from "./Layout";
+import { credentials } from "./content";
 
 export default function AboutPage() {
   return (
@@ -37,7 +37,7 @@ export default function AboutPage() {
           </Link>
         </div>
         <aside className="space-y-6 h-fit">
-          <img src={images.crossingGuard.src} alt={images.crossingGuard.alt} className="w-full aspect-[4/5] object-cover object-[45%_50%] rounded-sm" />
+          <PhotoPlaceholder />
           <div className="bg-card border border-border rounded-sm p-7">
           <p className="eyebrow mb-5">Training and credentials</p>
           <ul className="space-y-3 text-ink/85">
