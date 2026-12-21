@@ -137,11 +137,11 @@
     },
     {
       "source": "/glute",
-      "destination": "/app.html"
+      "destination": "/app"
     },
     {
       "source": "/glute/:path*",
-      "destination": "/app.html"
+      "destination": "/app"
     }
   ]
 }
