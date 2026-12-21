@@ -1,0 +1,96 @@
+/* Personal site styles (home, poems, articles). Generated pages: scripts/build-site.mjs */
+:root{color-scheme:light;--bg:#FAF7F2;--ink:#2C2C2C;--soft:#5b5853;--night:#14171f;--navy:#1d222e;--line:#e6dfd3;--amber:#D4A843;--gold:#f7d98f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,blockquote{font-family:"Playfair Display",Georgia,serif;font-weight:700;line-height:1.1;margin:0}
+h2{font-size:clamp(30px,4vw,44px);margin-bottom:18px}
+p{margin:0 0 14px;max-width:64ch}
+a{color:inherit}
+img{max-width:100%}
+.band{padding-block:clamp(44px,6vw,88px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1160px;margin:0 auto}
+.narrow{max-width:720px}
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.center{text-align:center}.center p{margin-inline:auto}.center .btns{justify-content:center}
+a:focus-visible,.btn:focus-visible,.card:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+
+nav{position:sticky;top:0;z-index:5;display:flex;gap:4px 22px;flex-wrap:wrap;align-items:center;justify-content:space-between;
+padding:10px max(5vw,16px);background:#14171fee;color:#FAF7F2;backdrop-filter:blur(6px)}
+nav .brand{font-family:"Playfair Display",Georgia,serif;font-size:19px;font-weight:700;text-decoration:none}
+nav div{display:flex;gap:2px 18px;flex-wrap:wrap}
+nav div a{text-decoration:none;font-size:15px;padding:10px 2px;opacity:.85}
+nav div a:hover,nav div a:focus-visible{opacity:1;text-decoration:underline;text-underline-offset:5px}
+
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;background:var(--amber);color:#1b1b1b;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:inherit;border:1.5px solid currentColor}
+
+.hero{position:relative;color:#FAF7F2;background:var(--night);overflow:hidden}
+.hero .sky{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;display:grid;min-height:min(86vh,760px);align-content:center;padding:72px max(5vw,16px) 200px}
+.hero h1{font-size:clamp(40px,6.4vw,76px);max-width:13ch}
+.hero p{font-size:clamp(18px,2vw,21px);color:#e9e2d6;margin-top:20px;max-width:34ch}
+
+.top{background:linear-gradient(110deg,#14171f,#2b3046 55%,#6b4b5b);color:#FAF7F2;padding:clamp(56px,8vw,110px) max(5vw,16px) clamp(40px,6vw,72px);position:relative}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:14px;background:repeating-linear-gradient(90deg,var(--amber) 0 34px,transparent 34px 60px)}
+.top h1{font-size:clamp(36px,5.4vw,60px);max-width:20ch;margin-bottom:16px}
+.top p{color:#e9e2d6;font-size:clamp(17px,1.8vw,20px)}
+.top .topic{display:inline-block;margin-bottom:14px;color:var(--gold);font-weight:600;font-size:15px}
+.top .meta{font-size:15px;color:#cfc7ba}
+
+.path{list-style:none;margin:6px 0 0;padding:0;border-left:3px solid var(--amber)}
+.path li{position:relative;padding:0 0 22px 24px}
+.path li::before{content:"";position:absolute;left:-9px;top:6px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid var(--amber)}
+.path li:last-child{padding-bottom:0}.path li:last-child::before{background:var(--amber)}
+.path b{display:block}.path span{color:var(--soft);font-size:15px}
+
+.dark{background:var(--navy);color:#f2ede4}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:2px;background:#2e3446;margin-top:26px}
+.grid div{background:var(--navy);padding:26px 22px 28px}
+.grid h3{font-size:23px;margin-bottom:10px;color:var(--gold)}
+.grid p{color:#c9c2b6;font-size:15.5px;margin:0}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px;margin-top:24px}
+.card{display:block;text-decoration:none;background:#fff;color:var(--ink);border-radius:14px;padding:26px 24px 22px;box-shadow:0 1px 0 #00000010,0 10px 30px -18px #14171f55;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-3px);box-shadow:0 1px 0 #00000010,0 18px 36px -18px #14171f77}
+.card span{color:#8a6512;font-weight:600;font-size:14px}
+.card h3{font-size:25px;margin:8px 0 10px}
+.card p{color:var(--soft);font-size:15.5px;margin:0}
+
+.dawn{background:linear-gradient(180deg,#f0d9c0,#FAF7F2)}
+blockquote{font-weight:500;font-size:clamp(22px,2.6vw,29px);line-height:1.4;border-left:3px solid var(--ink);padding-left:22px}
+blockquote cite{display:block;margin-top:16px;font:500 15px Inter,sans-serif;color:var(--soft)}
+.list{list-style:none;padding:0;margin:8px 0 0}
+.list a{display:flex;justify-content:space-between;gap:4px 16px;flex-wrap:wrap;padding:14px 0;border-bottom:1px solid #2c2c2c22;text-decoration:none}
+.list a:hover b{text-decoration:underline;text-underline-offset:4px}
+.list span{color:var(--soft);font-size:15px}
+.list.big b{font-family:"Playfair Display",Georgia,serif;font-size:24px}
+.list.big a{flex-direction:column;padding:20px 0}
+
+.poem .stanza{min-height:62vh;display:grid;place-items:center;padding:64px max(6vw,20px);color:#FAF7F2}
+.poem .stanza p{font-family:"Playfair Display",Georgia,serif;font-weight:500;font-size:clamp(19px,3vw,34px);line-height:1.45;max-width:none;margin:0}
+.poem .stanza.day{color:var(--ink)}
+.poem .title{min-height:74vh}
+.poem .title h1{font-size:clamp(40px,6vw,72px);max-width:12ch}
+.poem .title .by{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:20px;margin-top:18px}
+.poem .title .note{font:400 17px/1.6 Inter,sans-serif;color:#cfc7ba;margin-top:8px}
+.poem .center h2 a{text-decoration:none;border-bottom:3px solid var(--amber)}
+.dark-ink{color:var(--ink)}
+
+.prose{font-size:18px}
+.prose h2{font-size:clamp(26px,3vw,32px);margin:38px 0 12px}
+.prose p,.prose li{max-width:68ch}
+.prose ul{padding-left:22px;margin:0 0 18px}
+.prose li{margin-bottom:8px}
+.prose li::marker{color:var(--amber)}
+.sources{margin-top:44px;padding-top:24px;border-top:1px solid var(--line);font-size:15px;color:var(--soft)}
+.sources h2{font-size:22px;margin:0 0 10px}
+
+footer{padding:34px max(5vw,16px) 44px;text-align:center;color:var(--soft);font-size:14px}
+footer i{display:block;height:18px;margin:0 auto 20px;max-width:420px;background:repeating-linear-gradient(90deg,var(--amber) 0 22px,transparent 22px 40px);transform:skewX(-12deg)}
+footer p{margin:0 auto 6px}
+
+@media(max-width:760px){.two{grid-template-columns:1fr}.hero .wrap{padding-bottom:170px}.poem .stanza{min-height:42vh}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.card{transition:none}}

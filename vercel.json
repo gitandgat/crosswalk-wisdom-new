@@ -1,19 +1,147 @@
 {
   "trailingSlash": false,
+  "cleanUrls": true,
   "redirects": [
     {
       "source": "/(.*)",
-      "has": [{ "type": "host", "value": "glute.crosswalkwisdom.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "glute.crosswalkwisdom.com"
+        }
+      ],
       "destination": "https://www.crosswalkwisdom.com/glute",
       "permanent": true
+    },
+    {
+      "source": "/start",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/start/welcome",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/waitlist",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/waitlist/thanks",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/apply",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/apply/thanks",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/course",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/blog",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/blog/:slug",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/philosophy",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/work-with-me",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/assessment",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/img",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/img/:path*",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/imgpivot",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/tracker",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/pivot-map",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/clinic-to-coaching",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/pivot-map.html",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/clinic-to-coaching.html",
+      "destination": "/",
+      "permanent": false
     }
   ],
   "rewrites": [
-    { "source": "/api/(.*)", "destination": "/api/$1" },
-    { "source": "/inner-voices", "destination": "/inner-voices.html" },
-    { "source": "/train-like-a-clinician", "destination": "/train-like-a-clinician.html" },
-    { "source": "/marginal-decade", "destination": "/marginal-decade.html" },
-    { "source": "/crosswalk-assessment", "destination": "/crosswalk-assessment.html" },
-    { "source": "/(.*)", "destination": "/index.html" }
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/$1"
+    },
+    {
+      "source": "/inner-voices",
+      "destination": "/inner-voices.html"
+    },
+    {
+      "source": "/train-like-a-clinician",
+      "destination": "/train-like-a-clinician.html"
+    },
+    {
+      "source": "/marginal-decade",
+      "destination": "/marginal-decade.html"
+    },
+    {
+      "source": "/crosswalk-assessment",
+      "destination": "/crosswalk-assessment.html"
+    },
+    {
+      "source": "/glute",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/glute/:path*",
+      "destination": "/app.html"
+    }
   ]
 }

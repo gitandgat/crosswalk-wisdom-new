@@ -1,0 +1,218 @@
+// Builds the personal site's static pages from scripts/site-content.mjs:
+//   index.html (home, Vite entry), public/poems/*, public/articles/*, public/404.html, public/sitemap.xml
+// Runs before every build (see "prebuild" in package.json).
+import { mkdirSync, writeFileSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { POEMS, ARTICLES } from "./site-content.mjs";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const SITE = "https://www.crosswalkwisdom.com";
+const NAME = "Sahawat Nilwatcharamanee";
+const LINKEDIN = "https://www.linkedin.com/in/sahawatcrosswalkwisdom/";
+
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const fmtDate = (iso) => {
+  const [y, m, d] = iso.split("-").map(Number);
+  return new Date(y, m - 1, d).toLocaleDateString("en-CA", { year: "numeric", month: "long", day: "numeric" });
+};
+
+// Night-to-morning sky used by poem pages (same steps as the LinkedIn slides).
+const DARK = [["#14171f", "#1d222e"], ["#161a24", "#232838"], ["#191e2b", "#2b3046"], ["#1f2436", "#3a3852"], ["#272b42", "#50415a"], ["#30314b", "#6b4b5b"], ["#30314b", "#6b4b5b"], ["#30314b", "#6b4b5b"]];
+const LIGHT = [["#f3d4b3", "#f3c48f"], ["#f0d9c0", "#f7d98f"], ["#FAF7F2", "#f7e3b8"]];
+
+function page({ title, description, pathname, body, ogImage = "/og.png", type = "website" }) {
+  const full = title === NAME ? NAME : `${title} · ${NAME}`;
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(full)}</title>
+<meta name="description" content="${esc(description)}">
+<link rel="canonical" href="${SITE}${pathname}">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta property="og:type" content="${type}">
+<meta property="og:site_name" content="${NAME}">
+<meta property="og:title" content="${esc(full)}">
+<meta property="og:description" content="${esc(description)}">
+<meta property="og:url" content="${SITE}${pathname}">
+<meta property="og:image" content="${SITE}${ogImage}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+<script src="https://tag.grainql.com/v4/crosswalkwisdom-31vywn.js" async></script>
+</head>
+<body>
+<nav aria-label="Main">
+  <a class="brand" href="/">Sahawat N.</a>
+  <div><a href="/#about">About</a><a href="/poems">Poems</a><a href="/articles">Articles</a><a href="/#contact">Contact</a></div>
+</nav>
+${body}
+<footer><i></i><p>Good morning. I’m glad you’re here.</p>
+<p><a href="/poems">Poems</a> · <a href="/articles">Articles</a> · <a href="${LINKEDIN}" rel="noopener">LinkedIn</a></p>
+<p>© 2026 ${NAME}</p></footer>
+</body>
+</html>
+`;
+}
+
+const HERO_SVG = `<svg class="sky" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="1" y2="0.35"><stop offset="0" stop-color="#14171f"/><stop offset=".38" stop-color="#2b3046"/><stop offset=".6" stop-color="#6b4b5b"/><stop offset=".78" stop-color="#f3c48f"/><stop offset="1" stop-color="#f7e3b8"/></linearGradient>
+<radialGradient id="sun" cx="1180" cy="520" r="260" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff3d1"/><stop offset=".35" stop-color="#f7d98f" stop-opacity=".8"/><stop offset="1" stop-color="#f7d98f" stop-opacity="0"/></radialGradient>
+<linearGradient id="road" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2d38"/><stop offset="1" stop-color="#15171d"/></linearGradient>
+</defs>
+<rect width="1440" height="760" fill="url(#sky)"/><circle cx="1180" cy="520" r="260" fill="url(#sun)"/>
+<g fill="#FAF7F2" opacity=".7"><circle cx="120" cy="90" r="1.6"/><circle cx="260" cy="150" r="1.2"/><circle cx="380" cy="70" r="1.4"/><circle cx="520" cy="130" r="1"/><circle cx="70" cy="230" r="1.1"/><circle cx="610" cy="60" r="1.2"/></g>
+<path d="M0 560 V470 h70 v-40 h60 v60 h50 v-110 h80 v120 h40 v-70 h90 v90 h60 v-50 h70 v60 h80 v-90 h60 v100 h90 v-40 h70 v50 h90 v-80 h70 v90 h80 v-60 h70 v70 h90 v-40 h100 v130 Z" fill="#1d2231" opacity=".85"/>
+<path d="M0 560 V500 h110 v-30 h90 v50 h120 v-40 h80 v40 h140 v-20 h110 v30 h130 v-40 h100 v40 h160 v-30 h120 v30 h130 v-20 h150 v60 Z" fill="#171a24"/>
+<rect y="560" width="1440" height="200" fill="url(#road)"/><rect y="556" width="1440" height="8" fill="#3a3d48"/>
+<g fill="#D4A843"><path d="M150 760 L230 590 H290 L220 760Z"/><path d="M330 760 L390 590 H450 L400 760Z"/><path d="M510 760 L550 590 H610 L580 760Z"/><path d="M690 760 L710 590 H770 L760 760Z"/><path d="M870 760 L870 590 H930 L940 760Z" fill="#e6c36d"/><path d="M1050 760 L1030 590 H1090 L1120 760Z" fill="#f1ddb0" opacity=".9"/><path d="M1230 760 L1190 590 H1250 L1300 760Z" fill="#f6ead0" opacity=".85"/></g>
+<g transform="translate(1300 360)"><rect x="-5" y="40" width="10" height="200" fill="#2a2d38"/><path d="M-34 -14 L-14 -34 H14 L34 -14 V14 L14 34 H-14 L-34 14Z" fill="#b8322a"/><path d="M-34 -14 L-14 -34 H14 L34 -14 V0 H-34Z" fill="#cf4a3f"/><text y="6" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="15" fill="#fff">STOP</text></g>
+</svg>`;
+
+const poemFirstLines = (p) => p.stanzas[0].slice(0, 2).join(" ");
+const articleCard = (a) => `<a class="card" href="/articles/${a.slug}"><span>${esc(a.topic)}</span><h3>${esc(a.title)}</h3><p>${esc(a.dek)}</p></a>`;
+const poemRow = (p) => `<li><a href="/poems/${p.slug}"><b>${esc(p.title)}</b><span>${esc(poemFirstLines(p))}</span></a></li>`;
+
+function home() {
+  const body = `<header class="hero">${HERO_SVG}
+<div class="wrap">
+  <h1>${NAME}</h1>
+  <p>Health promotion and community health in Ottawa. Trained in medicine in Thailand. I want to reach people earlier, before illness.</p>
+  <div class="btns"><a class="btn" href="${LINKEDIN}" rel="noopener">Connect on LinkedIn</a><a class="btn ghost" href="#about">Read my story</a></div>
+</div></header>
+<main>
+<section id="about" class="band"><div class="wrap two">
+  <div>
+    <h2>From the hospital to the corner</h2>
+    <p>I studied medicine in Thailand for six years and practised for two, including a lot of time in the emergency department on rotation. I saw what happens when help arrives late.</p>
+    <p>When I came to Canada, I spent a year and a half as a crossing guard in Toronto, saying good morning to hundreds of people. That corner taught me how much a small, daily kindness can do for someone’s health.</p>
+    <p>Now I’m in Ottawa, working toward a career in health promotion and community health: helping people stay well, not only treating them once they’re sick.</p>
+  </div>
+  <ol class="path" aria-label="My path">
+    <li><b>Medical training</b><span>Six years of study and two of practice in Thailand</span></li>
+    <li><b>Emergency department</b><span>Rotations that showed me the cost of late care</span></li>
+    <li><b>Crossing guard</b><span>A year and a half on a Toronto corner</span></li>
+    <li><b>Health promotion</b><span>Community health in Ottawa, and studying again from January</span></li>
+  </ol>
+</div></section>
+<section id="focus" class="band dark"><div class="wrap">
+  <h2>What I bring</h2>
+  <div class="grid">
+    <div><h3>Clinical understanding</h3><p>Medical training means I understand illness, risk and how people move through the health system.</p></div>
+    <div><h3>Community health</h3><p>Prevention, health education and meeting people where they already are.</p></div>
+    <div><h3>Health informatics</h3><p>Using data and simple digital tools to make health work clearer and easier.</p></div>
+    <div><h3>Movement and exercise</h3><p>NASM Certified Personal Trainer. Exercise is one of the strongest tools for staying well.</p></div>
+  </div>
+</div></section>
+<section id="articles" class="band"><div class="wrap">
+  <h2>Articles</h2>
+  <p>Short, practical pieces on community health, movement and wellbeing.</p>
+  <div class="cards">${ARTICLES.map(articleCard).join("")}</div>
+</div></section>
+<section id="poems" class="band dawn"><div class="wrap two">
+  <div>
+    <h2>Poems</h2>
+    <blockquote>Here, my degree is a piece of paper.<br>Nobody asks to see it.<br>At the corner, no one asked<br>what I knew.<cite>From “What the Title Weighed”</cite></blockquote>
+  </div>
+  <div>
+    <p>Short poems about leaving medicine, starting over and the people I met on the corner.</p>
+    <ul class="list">${POEMS.map(poemRow).join("")}</ul>
+  </div>
+</div></section>
+<section id="contact" class="band center"><div class="wrap">
+  <h2>Let’s talk</h2>
+  <p>If you work in public health, health promotion or community health in Ottawa, I’d love to hear about your work. I’m always glad to have a coffee.</p>
+  <div class="btns"><a class="btn" href="${LINKEDIN}" rel="noopener">Message me on LinkedIn</a></div>
+</div></section>
+</main>`;
+  return page({
+    title: NAME,
+    description: "Health promotion and community health in Ottawa. Trained in medicine in Thailand. Articles on community health, movement and wellbeing, and poems about starting over.",
+    pathname: "/",
+    body,
+  });
+}
+
+function poemsIndex() {
+  const body = `<header class="top"><div class="wrap"><h1>Poems</h1><p>Short poems about leaving medicine, starting over and the people I met on the corner.</p></div></header>
+<main class="band"><div class="wrap narrow"><ul class="list big">${POEMS.map(poemRow).join("")}</ul></div></main>`;
+  return page({ title: "Poems", description: "Poems by Sahawat Nilwatcharamanee about leaving medicine, starting over and human connection.", pathname: "/poems", body });
+}
+
+function poemPage(p, i) {
+  const n = p.stanzas.length;
+  const sky = [...DARK.slice(0, n - p.light), ...LIGHT.slice(LIGHT.length - p.light)];
+  const bands = p.stanzas.map((s, k) => {
+    const [a, b] = sky[k];
+    const light = k >= n - p.light;
+    return `<section class="stanza${light ? " day" : ""}" style="background:linear-gradient(${a},${b})"><p>${s.map(esc).join("<br>")}</p></section>`;
+  }).join("");
+  const next = POEMS[(i + 1) % POEMS.length];
+  const body = `<main class="poem">
+<header class="stanza title" style="background:linear-gradient(#14171f,#1d222e)"><div><h1>${esc(p.title)}</h1><p class="by">${NAME}</p><p class="note">${esc(p.note)}</p></div></header>
+${bands}
+<section class="band center"><div class="wrap">
+  <p>Next poem</p>
+  <h2><a href="/poems/${next.slug}">${esc(next.title)}</a></h2>
+  <div class="btns"><a class="btn ghost dark-ink" href="/poems">All poems</a><a class="btn" href="${LINKEDIN}" rel="noopener">Say hello on LinkedIn</a></div>
+</div></section>
+</main>`;
+  return page({ title: p.title, description: `${p.title}, a poem by ${NAME}. ${p.note}`, pathname: `/poems/${p.slug}`, body, type: "article" });
+}
+
+function articlesIndex() {
+  const body = `<header class="top"><div class="wrap"><h1>Articles</h1><p>Short, practical pieces on community health, movement and wellbeing.</p></div></header>
+<main class="band"><div class="wrap"><div class="cards">${ARTICLES.map(articleCard).join("")}</div></div></main>`;
+  return page({ title: "Articles", description: "Articles by Sahawat Nilwatcharamanee on community health, movement and exercise, and wellbeing.", pathname: "/articles", body });
+}
+
+function block([kind, v]) {
+  if (kind === "h") return `<h2>${esc(v)}</h2>`;
+  if (kind === "ul") return `<ul>${v.map((li) => `<li>${li}</li>`).join("")}</ul>`;
+  return `<p>${v}</p>`;
+}
+
+function articlePage(a) {
+  const others = ARTICLES.filter((x) => x.slug !== a.slug);
+  const body = `<header class="top"><div class="wrap narrow"><span class="topic">${esc(a.topic)}</span><h1>${esc(a.title)}</h1><p>${esc(a.dek)}</p><p class="meta">${NAME} · ${fmtDate(a.date)}</p></div></header>
+<main class="band"><article class="wrap narrow prose">
+${a.blocks.map(block).join("\n")}
+<aside class="sources"><h2>Sources</h2><ul>${a.sources.map(([t, u]) => `<li><a href="${esc(u)}" rel="noopener">${esc(t)}</a></li>`).join("")}</ul>
+<p>This article is general information, not personal medical advice.</p></aside>
+</article></main>
+<section class="band dark"><div class="wrap"><h2>More articles</h2><div class="cards">${others.map(articleCard).join("")}</div></div></section>`;
+  return page({ title: a.title, description: a.dek, pathname: `/articles/${a.slug}`, body, type: "article" });
+}
+
+function notFound() {
+  const body = `<header class="top"><div class="wrap"><h1>This page has moved</h1><p>The page you were looking for isn’t here any more.</p><div class="btns"><a class="btn" href="/">Go to the home page</a></div></div></header>`;
+  return page({ title: "Page not found", description: "Page not found.", pathname: "/404", body });
+}
+
+function sitemap() {
+  const urls = ["/", "/poems", "/articles", ...POEMS.map((p) => `/poems/${p.slug}`), ...ARTICLES.map((a) => `/articles/${a.slug}`), "/glute", "/glute/program"];
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map((u) => `  <url><loc>${SITE}${u}</loc></url>`).join("\n")}
+</urlset>
+`;
+}
+
+const out = (rel, html) => {
+  const file = path.join(root, rel);
+  mkdirSync(path.dirname(file), { recursive: true });
+  writeFileSync(file, html);
+};
+out("index.html", home());
+out("public/poems/index.html", poemsIndex());
+POEMS.forEach((p, i) => out(`public/poems/${p.slug}.html`, poemPage(p, i)));
+out("public/articles/index.html", articlesIndex());
+ARTICLES.forEach((a) => out(`public/articles/${a.slug}.html`, articlePage(a)));
+out("public/404.html", notFound());
+out("public/sitemap.xml", sitemap());
+console.log(`Built site: home, ${POEMS.length} poems, ${ARTICLES.length} articles.`);
