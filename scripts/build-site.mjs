@@ -97,7 +97,8 @@ function home() {
     <li><b>Medical training</b><span>Six years of study and two of practice in Thailand</span></li>
     <li><b>Emergency department</b><span>Rotations that showed me the cost of late care</span></li>
     <li><b>Crossing guard</b><span>A year and a half on a Toronto corner</span></li>
-    <li><b>Health promotion</b><span>Community health in Ottawa, and studying again from January</span></li>
+    <li><b>Personal trainer and health coach</b><span>NASM Certified Personal Trainer and IIN Health Coach</span></li>
+    <li><b>Health promotion</b><span>Health promotion bridge program from January 2027, and community health in Ottawa</span></li>
   </ol>
 </div></section>
 <section id="focus" class="band dark"><div class="wrap">
@@ -106,7 +107,7 @@ function home() {
     <div><h3>Clinical understanding</h3><p>Medical training means I understand illness, risk and how people move through the health system.</p></div>
     <div><h3>Community health</h3><p>Prevention, health education and meeting people where they already are.</p></div>
     <div><h3>Health informatics</h3><p>Using data and simple digital tools to make health work clearer and easier.</p></div>
-    <div><h3>Movement and exercise</h3><p>NASM Certified Personal Trainer. Exercise is one of the strongest tools for staying well.</p></div>
+    <div><h3>Movement and exercise</h3><p>NASM Certified Personal Trainer and IIN Health Coach. Exercise is one of the strongest tools for staying well.</p></div>
   </div>
 </div></section>
 <section id="articles" class="band"><div class="wrap">
