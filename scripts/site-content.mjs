@@ -114,7 +114,7 @@ export const ARTICLES = [
     dek: "Canada’s guidelines in plain words, and how to meet them through an Ottawa winter.",
     date: "2026-12-20",
     blocks: [
-      ["p", "As a personal trainer, the question I hear most is some version of “How much is enough?” Canada has a clear answer. The Canadian 24-Hour Movement Guidelines for Adults (ages 18 to 64) look at the whole day: how much you move, how much you sit, and how well you sleep."],
+      ["p", "One of the most common questions about exercise is some version of “How much is enough?” Canada has a clear answer. The Canadian 24-Hour Movement Guidelines for Adults (ages 18 to 64) look at the whole day: how much you move, how much you sit, and how well you sleep."],
       ["h", "The guidelines in one list"],
       ["ul", [
         "<b>Move:</b> at least 150 minutes a week of moderate to vigorous aerobic activity, such as brisk walking, cycling or swimming.",
