@@ -98,7 +98,7 @@ function home() {
     <li><b>Emergency department</b><span>Rotations that showed me the cost of late care</span></li>
     <li><b>Crossing guard</b><span>A year and a half on a Toronto corner</span></li>
     <li><b>Personal trainer and health coach</b><span>NASM Certified Personal Trainer and IIN Health Coach</span></li>
-    <li><b>Health promotion</b><span>Health promotion bridge program from January 2027, and community health in Ottawa</span></li>
+    <li><b>Health promotion</b><span>Health promotion bridge program, starting January 2027</span></li>
   </ol>
 </div></section>
 <section id="focus" class="band dark"><div class="wrap">
