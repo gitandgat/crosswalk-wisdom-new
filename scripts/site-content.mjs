@@ -217,9 +217,9 @@ export const PROJECTS = [
     topic: "Community and belonging",
     title: "Gym Rapport companion",
     summary:
-      "A small web app for practising the friendly, low-pressure conversations that help people feel they belong at a gym: at the front desk, between sets and on the way out.",
+      "A small web app for practising the friendly, low-pressure conversations that help people connect at the gym: with the front desk, with trainers, and with each other.",
     points: [
-      "Ten everyday gym moments, each with three ways to respond",
+      "Ten everyday gym moments, from a card that won’t scan to asking a gym friend to go for a run",
       "Short practice drills with simple feedback on tone",
       "Private by design: no accounts, and notes stay on your own device",
     ],
