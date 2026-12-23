@@ -4,7 +4,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { POEMS, ARTICLES } from "./site-content.mjs";
+import { POEMS, ARTICLES, PROJECTS, WINTER_TALK } from "./site-content.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://www.crosswalkwisdom.com";
@@ -48,7 +48,7 @@ function page({ title, description, pathname, body, ogImage = "/og.png", type = 
 <body>
 <nav aria-label="Main">
   <a class="brand" href="/">Sahawat N.</a>
-  <div><a href="/#about">About</a><a href="/poems">Poems</a><a href="/articles">Articles</a><a href="/#contact">Contact</a></div>
+  <div><a href="/#about">About</a><a href="/#projects">Projects</a><a href="/poems">Poems</a><a href="/articles">Articles</a><a href="/#contact">Contact</a></div>
 </nav>
 ${body}
 <footer><i></i><p>Good morning. I’m glad you’re here.</p>
@@ -73,6 +73,10 @@ const HERO_SVG = `<svg class="sky" viewBox="0 0 1440 760" preserveAspectRatio="x
 <g fill="#D4A843"><path d="M150 760 L230 590 H290 L220 760Z"/><path d="M330 760 L390 590 H450 L400 760Z"/><path d="M510 760 L550 590 H610 L580 760Z"/><path d="M690 760 L710 590 H770 L760 760Z"/><path d="M870 760 L870 590 H930 L940 760Z" fill="#e6c36d"/><path d="M1050 760 L1030 590 H1090 L1120 760Z" fill="#f1ddb0" opacity=".9"/><path d="M1230 760 L1190 590 H1250 L1300 760Z" fill="#f6ead0" opacity=".85"/></g>
 <g transform="translate(1300 360)"><rect x="-5" y="40" width="10" height="200" fill="#2a2d38"/><path d="M-34 -14 L-14 -34 H14 L34 -14 V14 L14 34 H-14 L-34 14Z" fill="#b8322a"/><path d="M-34 -14 L-14 -34 H14 L34 -14 V0 H-34Z" fill="#cf4a3f"/><text y="6" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="15" fill="#fff">STOP</text></g>
 </svg>`;
+
+const projectCard = (p) => `<article class="project"><span>${esc(p.topic)}</span><h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p>
+<ul>${p.points.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+<div class="links"><a class="btn" href="${esc(p.live)}">${p.slug === "winter-talk" ? "See the talk" : "Try it"}</a><a class="btn ghost" href="${esc(p.code)}" rel="noopener">${p.slug === "winter-talk" ? "Files on GitHub" : "Code on GitHub"}</a></div></article>`;
 
 const poemFirstLines = (p) => p.stanzas[0].slice(0, 2).join(" ");
 const articleCard = (a) => `<a class="card" href="/articles/${a.slug}"><span>${esc(a.topic)}</span><h3>${esc(a.title)}</h3><p>${esc(a.dek)}</p></a>`;
@@ -110,7 +114,12 @@ function home() {
     <div><h3>Movement and exercise</h3><p>NASM Certified Personal Trainer and IIN Health Coach. Exercise is one of the strongest tools for staying well.</p></div>
   </div>
 </div></section>
-<section id="articles" class="band"><div class="wrap">
+<section id="projects" class="band"><div class="wrap">
+  <h2>Projects</h2>
+  <p>Small tools and resources I’ve made to help people stay well and find their way through the health system.</p>
+  <div class="projects">${PROJECTS.map(projectCard).join("")}</div>
+</div></section>
+<section id="articles" class="band dawn-soft"><div class="wrap">
   <h2>Articles</h2>
   <p>Short, practical pieces on community health, movement and wellbeing.</p>
   <div class="cards">${ARTICLES.map(articleCard).join("")}</div>
@@ -190,13 +199,33 @@ ${a.blocks.map(block).join("\n")}
   return page({ title: a.title, description: a.dek, pathname: `/articles/${a.slug}`, body, type: "article" });
 }
 
+function winterTalk() {
+  const t = WINTER_TALK;
+  const p = PROJECTS.find((x) => x.slug === "winter-talk");
+  const body = `<header class="top"><div class="wrap narrow"><span class="topic">Project · Health education</span><h1>Staying active through an Ottawa winter</h1><p>A free 45-minute talk for beginners.</p><p class="meta">${NAME}</p></div></header>
+<main class="band"><article class="wrap narrow prose">
+<p>${esc(t.intro)}</p>
+<h2>Who it’s for</h2>
+<p>${esc(t.who)}</p>
+<h2>How it runs</h2>
+<ul>${t.schedule.map(([a, b]) => `<li><b>${esc(a)}:</b> ${esc(b)}</li>`).join("")}</ul>
+<h2>Five ideas people take home</h2>
+<ol>${t.ideas.map(([a, b]) => `<li><b>${esc(a)}.</b> ${esc(b)}</li>`).join("")}</ol>
+<p>The talk ends with each person choosing one small idea and making a plan for the week: “After lunch, I will walk outside for 10 minutes.”</p>
+<aside class="sources"><h2>Files</h2><p>The one-page outline and the full slide-by-slide script with speaker notes are on <a href="${esc(p.code)}" rel="noopener">GitHub</a>.</p>
+<p>${esc(t.safety)}</p></aside>
+</article></main>
+<section class="band dark"><div class="wrap"><h2>Want this talk for your group?</h2><p>I’d be glad to give it at a community centre, library, newcomer group or workplace in Ottawa.</p><div class="btns"><a class="btn" href="${LINKEDIN}" rel="noopener">Message me on LinkedIn</a></div></div></section>`;
+  return page({ title: "Staying active through an Ottawa winter", description: "A free 45-minute talk for beginners on simple, safe ways to keep moving through an Ottawa winter.", pathname: "/projects/winter-talk", body, type: "article" });
+}
+
 function notFound() {
   const body = `<header class="top"><div class="wrap"><h1>This page has moved</h1><p>The page you were looking for isn’t here any more.</p><div class="btns"><a class="btn" href="/">Go to the home page</a></div></div></header>`;
   return page({ title: "Page not found", description: "Page not found.", pathname: "/404", body });
 }
 
 function sitemap() {
-  const urls = ["/", "/poems", "/articles", ...POEMS.map((p) => `/poems/${p.slug}`), ...ARTICLES.map((a) => `/articles/${a.slug}`), "/glute", "/glute/program"];
+  const urls = ["/", "/projects/newcomer-care-finder", "/projects/winter-talk", "/projects/gym-rapport", "/poems", "/articles", ...POEMS.map((p) => `/poems/${p.slug}`), ...ARTICLES.map((a) => `/articles/${a.slug}`), "/glute", "/glute/program"];
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map((u) => `  <url><loc>${SITE}${u}</loc></url>`).join("\n")}
@@ -214,6 +243,7 @@ out("public/poems/index.html", poemsIndex());
 POEMS.forEach((p, i) => out(`public/poems/${p.slug}.html`, poemPage(p, i)));
 out("public/articles/index.html", articlesIndex());
 ARTICLES.forEach((a) => out(`public/articles/${a.slug}.html`, articlePage(a)));
+out("public/projects/winter-talk.html", winterTalk());
 out("public/404.html", notFound());
 out("public/sitemap.xml", sitemap());
 console.log(`Built site: home, ${POEMS.length} poems, ${ARTICLES.length} articles.`);

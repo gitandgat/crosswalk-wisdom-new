@@ -179,3 +179,73 @@ export const ARTICLES = [
     ],
   },
 ];
+
+// Portfolio projects shown on the home page. Every line must be true.
+// "live" links are pages hosted on this site (public/projects/...); "code" links are GitHub repos.
+export const GITHUB = "https://github.com/gitandgat";
+export const PROJECTS = [
+  {
+    slug: "newcomer-care-finder",
+    topic: "Health system navigation",
+    title: "Newcomer care finder for Ottawa",
+    summary:
+      "A plain-language guide for people new to Ottawa who don’t have a family doctor or OHIP yet. Pick what you need right now, filter by part of the city, and get places, phone numbers and next steps, in English or simple French.",
+    points: [
+      "Nine common needs, from a sick child at night to dental care and mental health crisis lines",
+      "Every place and number checked on official government and hospital websites on December 22, 2026",
+      "Works on a phone, with an area filter, search and an English and French toggle",
+    ],
+    live: "/projects/newcomer-care-finder",
+    code: `${GITHUB}/newcomer-care-finder-ottawa`,
+  },
+  {
+    slug: "winter-talk",
+    topic: "Health education",
+    title: "Staying active through an Ottawa winter",
+    summary:
+      "A free 45-minute talk for adults who are new to exercise, with a one-page outline and a slide-by-slide script with speaker notes. It shares five simple ideas people can use the same day, and every move has a seated option.",
+    points: [
+      "Written in plain English for beginners of all ages and newcomers",
+      "Built on Canada’s 24-Hour Movement Guidelines, with a clear safety note",
+      "Ends with each person making one small plan for the week",
+    ],
+    live: "/projects/winter-talk",
+    code: `${GITHUB}/winter-activity-talk`,
+  },
+  {
+    slug: "gym-rapport",
+    topic: "Community and belonging",
+    title: "Gym Rapport companion",
+    summary:
+      "A small web app for practising the friendly, low-pressure conversations that help people feel they belong at a gym: at the front desk, between sets and on the way out.",
+    points: [
+      "Ten everyday gym moments, each with three ways to respond",
+      "Short practice drills with simple feedback on tone",
+      "Private by design: no accounts, and notes stay on your own device",
+    ],
+    live: "/projects/gym-rapport",
+    code: `${GITHUB}/gym-rapport-companion`,
+  },
+];
+
+// The winter talk page (/projects/winter-talk). Taken from the talk outline and slides.
+export const WINTER_TALK = {
+  intro:
+    "Winter makes it easy to move less. Cold, ice and short days keep many of us inside for months. This talk shares simple, safe ways to keep moving until spring.",
+  who:
+    "Adults who are new to exercise, or getting back into it. All ages and fitness levels are welcome, and nobody needs equipment or a gym membership. It’s also a good fit for newcomers facing their first Ottawa winter.",
+  schedule: [
+    ["Talk with simple demonstrations", "25 minutes"],
+    ["Try it together, seated or standing", "10 minutes"],
+    ["Questions", "10 minutes"],
+  ],
+  ideas: [
+    ["A short home strength routine", "Standing up from a chair, wall push-ups and heel raises. No equipment, and each move has an easier, seated option."],
+    ["Walking safely on ice", "Boots with good grip, short flat steps, and hands free for balance."],
+    ["A routine for the dark months", "Moving at the same time each day, and linking it to a habit you already have, like your morning coffee."],
+    ["Getting daylight", "Why daylight matters in winter, and easy ways to get outside during the brightest part of the day."],
+    ["Small habits that add up", "Movement breaks, taking the stairs, walking with a friend, and free indoor places to walk when it’s icy."],
+  ],
+  safety:
+    "This is general health education, not medical advice. Anyone with a health condition is invited to check with their own doctor or nurse practitioner before starting new exercise.",
+};

@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Newcomer care finder Ottawa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0c1517);
+--ink:light-dark(#11222a,#e8f1f2);
+--soft:light-dark(#4a5d65,#a9bcc0);
+--line:light-dark(#dbe4e6,#24373b);
+--card:light-dark(#ffffff,#122125);
+--teal:#0f5e63;
+--teal2:light-dark(#e6f2f2,#16343a);
+--tealink:light-dark(#0f5e63,#7fd0d2);
+--red:#d8432b;
+--redsoft:light-dark(#fdece8,#3a1a14);
+--sun:light-dark(#fff6d6,#2e2812)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:var(--tealink)}
+button,select,input{font:inherit}
+:focus-visible{outline:3px solid #f2b705;outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+.sos{background:var(--red);color:#fff;font-weight:600}
+.sos .wrap{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between;padding-top:9px;padding-bottom:9px}
+.sos a{color:#fff;font-weight:800;font-size:18px;text-decoration:none;border:2px solid #fff;border-radius:999px;padding:4px 14px;white-space:nowrap}
+.hero{background:var(--teal);color:#fff;padding:26px 0 34px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+h1{font-size:clamp(32px,6vw,50px);line-height:1.05;margin:4px 0 8px;font-weight:800;letter-spacing:-.01em}
+.hero p.lead{margin:0 0 22px;max-width:62ch;font-size:18px;color:#d9f0f0}
+.lang{display:flex;border:2px solid #fff;border-radius:999px;overflow:hidden}
+.lang button{background:none;border:0;color:#fff;padding:8px 16px;min-height:44px;cursor:pointer;font-weight:700}
+.lang button[aria-pressed=true]{background:#fff;color:var(--teal)}
+.ask{font-size:22px;font-weight:700;margin:0 0 12px}
+.needs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,215px),1fr));gap:10px}
+.need{display:flex;gap:12px;align-items:center;text-align:left;background:#fff;color:#11222a;border:0;border-radius:14px;padding:14px 14px;min-height:64px;cursor:pointer;font-weight:700;font-size:16.5px;line-height:1.25;box-shadow:0 1px 0 rgba(0,0,0,.15)}
+.need small{display:block;font-weight:500;color:#4a5d65;font-size:14px;margin-top:2px}
+.need svg{flex:none;width:30px;height:30px}
+.need[aria-pressed=true]{outline:4px solid #f2b705}
+.need.em{background:#fde3dd}
+section{padding:34px 0}
+h2{font-size:clamp(25px,4vw,34px);line-height:1.1;margin:0 0 10px}
+h3{font-size:19px;line-height:1.25;margin:0}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:6px 0 18px}
+.bar label{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:14px;color:var(--soft)}
+select,input[type=search]{min-height:46px;font-size:16px;border:2px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--card);color:var(--ink)}
+input[type=search]{width:min(320px,100%)}
+.clear{min-height:46px;border:2px solid var(--line);background:none;color:var(--ink);border-radius:10px;padding:0 14px;cursor:pointer;font-weight:600}
+.count{color:var(--soft);font-size:15px;margin:0 0 12px}
+.guide{background:var(--teal2);border-radius:14px;padding:16px 18px;margin:0 0 18px}
+.guide.em{background:var(--redsoft)}
+.guide h3{margin-bottom:6px}
+.guide ol{margin:6px 0 0;padding-left:22px}
+.guide li{margin:4px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--teal2);color:var(--tealink)}
+.tag.warn{background:var(--sun);color:light-dark(#6b5200,#f2d47a)}
+.tag.red{background:var(--redsoft);color:light-dark(#a3301d,#ffad9d)}
+.card p{margin:0}
+.card .why{color:var(--soft)}
+.meta{display:grid;gap:4px;font-size:15.5px}
+.meta div{display:flex;gap:8px}
+.meta b{flex:none;width:5.2em;color:var(--soft);font-weight:600}
+.call{font-weight:700;font-size:17px;text-decoration:none}
+.src{font-size:13.5px;color:var(--soft);margin-top:auto;padding-top:6px;border-top:1px dashed var(--line)}
+.empty{padding:20px;border:2px dashed var(--line);border-radius:14px;color:var(--soft)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;counter-reset:s;padding:0;margin:14px 0 0;list-style:none}
+.steps li{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:16px;position:relative}
+.steps li::before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--teal);color:#fff;font-weight:800;margin-bottom:8px}
+.band{background:var(--teal2)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:26px}
+ul.tips{padding-left:20px;margin:8px 0}
+ul.tips li{margin:7px 0}
+footer{background:#0b3a3d;color:#d9eeee;padding:30px 0 40px;font-size:15px}
+footer a{color:#9fe3e5}
+footer h2{color:#fff;font-size:22px}
+.note{background:var(--sun);border-radius:12px;padding:12px 16px;margin:0 0 20px;font-size:15.5px}
+.srcs{columns:2 300px;padding-left:18px}
+.srcs li{margin:4px 0;break-inside:avoid}
+@media(prefers-reduced-motion:no-preference){.card{transition:border-color .15s}.card:hover{border-color:var(--tealink)}}
+</style>
+</head>
+<body>
+<div class="sos" role="note"><div class="wrap"><span id="t-sos">Emergency? Chest pain, trouble breathing, heavy bleeding, someone may hurt themselves</span><a href="tel:911">911</a></div></div>
+
+<header class="hero">
+ <div class="wrap">
+  <div class="top">
+   <div>
+    <h1 id="t-title">Find care in Ottawa, even without a family doctor</h1>
+   </div>
+   <div class="lang" role="group" aria-label="Language">
+    <button id="l-en" aria-pressed="true">English</button>
+    <button id="l-fr" aria-pressed="false">Français</button>
+   </div>
+  </div>
+  <p class="lead" id="t-lead">For people new to Ottawa. Choose what you need right now. You will see where to go, who to call, and what to bring.</p>
+  <p class="ask" id="t-ask">What do you need right now?</p>
+  <div class="needs" id="needs"></div>
+ </div>
+</header>
+
+<main>
+ <section id="finder">
+  <div class="wrap">
+   <h2 id="t-places">Places and services</h2>
+   <div class="bar">
+    <label><span id="t-area">Part of the city</span>
+     <select id="area"></select>
+    </label>
+    <label><span id="t-search">Search</span>
+     <input type="search" id="q" autocomplete="off">
+    </label>
+    <button class="clear" id="clear"></button>
+   </div>
+   <div id="guide"></div>
+   <p class="count" id="count" aria-live="polite"></p>
+   <div class="cards" id="cards"></div>
+  </div>
+ </section>
+
+ <section class="band" id="nodoc">
+  <div class="wrap">
+   <h2 id="t-nd">No family doctor yet? Do these four things</h2>
+   <ol class="steps" id="ndsteps"></ol>
+  </div>
+ </section>
+
+ <section id="ohip">
+  <div class="wrap two">
+   <div>
+    <h2 id="t-oh">OHIP: Ontario's health insurance</h2>
+    <div id="ohtext"></div>
+   </div>
+   <div>
+    <h2 id="t-kb">Know before you go</h2>
+    <ul class="tips" id="tips"></ul>
+   </div>
+  </div>
+ </section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <p class="note" style="color:#11222a" id="t-disc">General information, not medical advice. In an emergency, call 911. Places, hours and rules can change, so check before you go.</p>
+  <h2 id="t-src">Where this information comes from</h2>
+  <p id="t-checked">Every place and number here was checked on official websites on December 22, 2026.</p>
+  <ul class="srcs" id="srcs"></ul>
+  <p id="t-made">Made by Sahawat Nilwatcharamanee, Ottawa.</p>
+ </div>
+</footer>
+
+<script>
+{
+const CHECKED='2026-12-22';
+const ICON={
+ em:'<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#d8432b"/><path d="M13 7h6v6h6v6h-6v6h-6v-6H7v-6h6z" fill="#fff"/></svg>',
+ urgent:'<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#f2b705"/><path d="M16 8v9l6 4" stroke="#11222a" stroke-width="3" fill="none" stroke-linecap="round"/></svg>',
+ advice:'<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#0f5e63"/><path d="M9 11h14v9h-8l-4 4v-4H9z" fill="#fff"/></svg>',
+ mind:'<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#7a4fb5"/><path d="M16 24s-8-5-8-10a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 5-8 10-8 10z" fill="#fff"/></svg>',
+ pharm:'<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#2a8c5a"/><rect x="9" y="13" width="14" height="7" rx="3.5" fill="#fff"/><path d="M16 13v7" stroke="#2a8c5a" stroke-width="2"/></svg>',
+ doctor:'<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#1d6fa5"/><circle cx="16" cy="12" r="4" fill="#fff"/><path d="M8 24c1-5 4-7 8-7s7 2 8 7z" fill="#fff"/></svg>',
+ ohip:'<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#c2581f"/><rect x="8" y="10" width="16" height="12" rx="2" fill="#fff"/><rect x="11" y="13" width="5" height="5" fill="#c2581f"/><path d="M18 14h4M18 17h3" stroke="#c2581f" stroke-width="1.6"/></svg>',
+ dental:'<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#3d7f9e"/><path d="M11 9c2-1 3 0 5 0s3-1 5 0c2 1 2 4 1 7l-1 6c0 2-2 2-2 0l-1-4h-4l-1 4c0 2-2 2-2 0l-1-6c-1-3-1-6 1-7z" fill="#fff"/></svg>',
+ sexual:'<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#b03a6e"/><path d="M12 9c4 0 8 4 8 8s-3 7-6 7" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M20 9c-4 0-8 4-8 8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg>'
+};
+
+/* Needs: id, icon, label, sub */
+const NEEDS=[
+ {id:'em',en:['Emergency','Danger to life or limb'],fr:['Urgence','Danger pour la vie']},
+ {id:'urgent',en:['Sick today, not an emergency','Fever, infection, small injury'],fr:['Malade aujourd’hui, sans urgence','Fièvre, infection, petite blessure']},
+ {id:'advice',en:['Health advice now','Talk to a nurse, 24/7'],fr:['Un conseil santé maintenant','Parler à une infirmière, 24 h/24']},
+ {id:'mind',en:['Mental health crisis','Someone to talk to now'],fr:['Crise de santé mentale','Parler à quelqu’un maintenant']},
+ {id:'pharm',en:['A common minor problem','A pharmacist can help'],fr:['Un petit problème courant','Le pharmacien peut aider']},
+ {id:'doctor',en:['I have no family doctor','Ongoing care'],fr:['Je n’ai pas de médecin de famille','Suivi à long terme']},
+ {id:'ohip',en:['I don’t have OHIP yet','Care without a health card'],fr:['Je n’ai pas encore l’OHIP','Soins sans carte santé']},
+ {id:'dental',en:['Teeth','Dental care and programs'],fr:['Dents','Soins et programmes dentaires']},
+ {id:'sexual',en:['Sexual health','Testing, birth control'],fr:['Santé sexuelle','Dépistage, contraception']}
+];
+
+const AREAS=[
+ {id:'all',en:'All of Ottawa',fr:'Tout Ottawa'},
+ {id:'central',en:'Central (Centretown, Downtown, Sandy Hill)',fr:'Centre (Centretown, centre-ville, Côte-de-Sable)'},
+ {id:'west',en:'West (Hintonburg, Carlington, Bayshore, Nepean)',fr:'Ouest (Hintonburg, Carlington, Bayshore, Nepean)'},
+ {id:'south',en:'South (Alta Vista, Barrhaven)',fr:'Sud (Alta Vista, Barrhaven)'},
+ {id:'east',en:'East (Vanier, Gloucester, Orléans)',fr:'Est (Vanier, Gloucester, Orléans)'},
+ {id:'phone',en:'Phone or online only',fr:'Par téléphone ou en ligne'}
+];
+
+/* Guidance shown when a need is chosen */
+const GUIDE={
+ em:{en:['Call 911 now','Call 911 for chest pain, trouble breathing, signs of stroke, heavy bleeding, a serious injury, or if someone may hurt themselves or others.','Or go to the nearest hospital emergency department. Bring your health card if you have one, and a list of your medicines.','If you don’t have OHIP yet, still get help. Tell the front desk, and ask about costs.'],
+     fr:['Appelez le 911 maintenant','Appelez le 911 pour une douleur à la poitrine, du mal à respirer, des signes d’AVC, un saignement important, une blessure grave, ou si une personne risque de se blesser ou de blesser quelqu’un.','Ou allez à l’urgence de l’hôpital le plus proche. Apportez votre carte santé si vous en avez une, et la liste de vos médicaments.','Si vous n’avez pas encore l’OHIP, demandez quand même de l’aide. Dites-le à l’accueil et posez des questions sur les frais.']},
+ urgent:{en:['Sick today, but not in danger','Call Health811 first. A nurse can tell you where to go, day or night.','Look for a walk-in clinic near you with Health811’s “Find a service” search, or call 211.','A pharmacist can treat many small problems, and you don’t need an appointment.','If you are already a client of a community health centre, call them for a same-day visit.'],
+     fr:['Malade aujourd’hui, mais pas en danger','Appelez d’abord Santé811. Une infirmière peut vous dire où aller, jour et nuit.','Trouvez une clinique sans rendez-vous près de chez vous avec la recherche « Trouver un service » de Santé811, ou appelez le 211.','Un pharmacien peut traiter beaucoup de petits problèmes, sans rendez-vous.','Si vous êtes déjà client d’un centre de santé communautaire, appelez-le pour une visite le jour même.']},
+ advice:{en:['Talk to a nurse now','Call 811, or chat online with a registered nurse at Health811. It is open 24 hours a day, 7 days a week, and the phone service is offered in many languages.'],
+     fr:['Parler à une infirmière maintenant','Composez le 811, ou clavardez avec une infirmière autorisée sur le site de Santé811. Ouvert 24 heures sur 24, 7 jours sur 7. Le service téléphonique est offert en plusieurs langues.']},
+ mind:{en:['You don’t have to wait','If someone is in danger right now, call 911.','Call or text 988 any time, in English or French.','In Ottawa, the Mental Health Crisis Line answers 24/7 for people 16 and older.'],
+     fr:['Vous n’avez pas à attendre','Si quelqu’un est en danger maintenant, appelez le 911.','Appelez ou textez le 988 à toute heure, en français ou en anglais.','À Ottawa, la Ligne de crise en santé mentale répond 24 h/24 aux personnes de 16 ans et plus.']},
+ pharm:{en:['Ask a pharmacist','Pharmacists in Ontario can assess and prescribe for 28 common minor problems. Examples: pink eye, cold sores, a simple bladder infection (UTI), allergies, heartburn, sprains, rashes, head lice, warts and dry eyes.','It is free if you have a valid Ontario health card. You can walk in to most pharmacies. Check that the pharmacy offers this service.'],
+     fr:['Demandez à un pharmacien','En Ontario, les pharmaciens peuvent évaluer et prescrire pour 28 petits problèmes courants. Exemples : conjonctivite, feux sauvages, infection urinaire simple, allergies, brûlures d’estomac, entorses, éruptions, poux, verrues et yeux secs.','C’est gratuit avec une carte santé de l’Ontario valide. Vous pouvez aller dans la plupart des pharmacies sans rendez-vous. Vérifiez que la pharmacie offre ce service.']},
+ doctor:{en:['Get on the list, and get care while you wait','Register with Health Care Connect (call 811 or apply online). You need an Ontario health card number.','While you wait, use Health811, walk-in clinics, pharmacists, and a community health centre if you live in its area.'],
+     fr:['Inscrivez-vous, et recevez des soins en attendant','Inscrivez-vous à Accès Soins (composez le 811 ou en ligne). Il faut un numéro de carte santé de l’Ontario.','En attendant, utilisez Santé811, les cliniques sans rendez-vous, les pharmaciens, et un centre de santé communautaire si vous habitez dans son secteur.']},
+ ohip:{en:['No health card yet? You still have options','There is no waiting period for OHIP anymore. If you are eligible, apply in person at ServiceOntario as soon as you can.','Centretown Community Health Centre accepts clients without OHIP, if you live in its area. Call to ask.','The Ottawa Public Health Sexual Health Clinic does not need OHIP.','Refugees and refugee claimants may be covered by the Interim Federal Health Program (IFHP).'],
+     fr:['Pas encore de carte santé? Vous avez des options','Il n’y a plus de délai d’attente pour l’OHIP. Si vous êtes admissible, faites votre demande en personne à ServiceOntario dès que possible.','Le Centre de santé communautaire du Centre-ville (Centretown) accepte des clients sans OHIP qui habitent dans son secteur. Appelez pour demander.','La Clinique de santé sexuelle de Santé publique Ottawa ne demande pas l’OHIP.','Les réfugiés et les demandeurs d’asile peuvent être couverts par le Programme fédéral de santé intérimaire (PFSI).']},
+ dental:{en:['Help with dental costs','OHIP does not usually pay for the dentist. These programs can help if you qualify.'],
+     fr:['Aide pour les frais dentaires','L’OHIP ne paie généralement pas le dentiste. Ces programmes peuvent aider si vous êtes admissible.']},
+ sexual:{en:['Sexual health','Testing, treatment, birth control and some vaccines. You do not need OHIP at the Ottawa Public Health clinic. Appointments only.'],
+     fr:['Santé sexuelle','Dépistage, traitement, contraception et certains vaccins. Pas besoin de l’OHIP à la clinique de Santé publique Ottawa. Sur rendez-vous seulement.']}
+};
+
+const S={
+ h811:'https://health811.ontario.ca',
+ ohip:'https://www.ontario.ca/page/apply-ohip-and-get-health-card',
+ hcc:'https://www.ontario.ca/page/health-care-connect-find-family-doctor-or-nurse-practitioner',
+ chc:'https://www.ontario.ca/page/community-health-centres',
+ pharm:'https://www.ontario.ca/files/2026-05/moh-executive-officer-notice-minor-ailments-en-2026-05-19.pdf',
+ toh:'https://www.ottawahospital.on.ca/en/departments-and-services/emergency-department',
+ hosp:'https://www.ontario.ca/page/general-hospital-locations',
+ qch:'https://www.qch.on.ca/EmergencyDepartment',
+ cheo:'https://www.cheo.on.ca/en/visiting-cheo/wait-times.aspx',
+ cheo2:'https://www.cheo.on.ca/en/clinics-programs/find-the-right-care/',
+ mont:'https://hopitalmontfort.com/en/urgence',
+ royal:'https://theroyal.ca/crisis-lines',
+ oph:'https://www.ottawapublichealth.ca/clinics-education-and-supports/sexual-health-clinic-and-services/sexual-health-clinic/',
+ dent:'https://ottawa.ca/en/city-dental-clinics',
+ cdcp:'https://www.canada.ca/en/services/benefits/dental/dental-care-plan/qualify.html',
+ ifhp:'https://www.canada.ca/en/immigration-refugees-citizenship/services/refugees/help-within-canada/health-care/interim-federal-health-program/coverage-summary.html',
+ ifhpsearch:'https://ifhp.medaviebc.ca/en/providers-search',
+ onhc:'https://onhc.ca/our-services/bridged-primary-care/',
+ hl:'https://champlainhealthline.ca',
+ alliance:'https://www.allianceon.org/files/inline-files/Member_List_-_March_2026_-_2026-03-23-2.pdf'
+};
+const SRCNAME={h811:'Ontario Health: Health811',ohip:'Ontario.ca: Apply for OHIP',hcc:'Ontario.ca: Health Care Connect',chc:'Ontario.ca: Community health centres',pharm:'Ontario Ministry of Health: pharmacist minor ailments notice (2026)',toh:'The Ottawa Hospital: Emergency visits',hosp:'Ontario.ca: General hospital locations',qch:'Queensway Carleton Hospital: Emergency',cheo:'CHEO: Emergency care',cheo2:'CHEO: Find the right care',mont:'Hôpital Montfort: Emergency',royal:'The Royal: Crisis lines',oph:'Ottawa Public Health: Sexual Health Clinic',dent:'City of Ottawa: Dental care',cdcp:'Canada.ca: Canadian Dental Care Plan, who can apply',ifhp:'Canada.ca: Interim Federal Health Program coverage',ifhpsearch:'Medavie Blue Cross: IFHP provider search',onhc:'Ottawa Newcomer Health Centre',hl:'Champlain Healthline (Ontario Health directory)',alliance:'Alliance for Healthier Communities: member list, March 2026'};
+
+/* Places. phones: [label key, number]. change:true = can change */
+const P=[
+ {n:{en:'Call 911',fr:'Appeler le 911'},need:['em','mind'],area:'phone',phones:[['call','911']],
+  what:{en:'Police, fire and ambulance. For any danger to life, now.',fr:'Police, pompiers et ambulance. Pour tout danger pour la vie, maintenant.'},src:'toh',red:1},
+ {n:{en:'The Ottawa Hospital, Civic Campus: Emergency',fr:'L’Hôpital d’Ottawa, Campus Civic : Urgence'},need:['em'],area:'west',addr:'1053 Carling Avenue, Ottawa, ON K1Y 4E9',
+  what:{en:'Emergency department, open 24/7. Adults and children.',fr:'Service d’urgence ouvert 24 h/24, 7 j/7.'},src:'toh',src2:'hosp'},
+ {n:{en:'The Ottawa Hospital, General Campus: Emergency',fr:'L’Hôpital d’Ottawa, Campus Général : Urgence'},need:['em'],area:'south',addr:'501 Smyth Road, Ottawa, ON K1H 8L6',
+  what:{en:'Emergency department, open 24/7. Note: there is no emergency department at the Riverside Campus.',fr:'Service d’urgence ouvert 24 h/24, 7 j/7. À noter : il n’y a pas d’urgence au Campus Riverside.'},src:'toh',src2:'hosp'},
+ {n:{en:'Queensway Carleton Hospital: Emergency',fr:'Hôpital Queensway Carleton : Urgence'},need:['em'],area:'west',addr:'3045 Baseline Road, Ottawa, ON K2H 8P4',phones:[['main','613-721-2000']],
+  what:{en:'Emergency department, open 24/7.',fr:'Service d’urgence ouvert 24 h/24, 7 j/7.'},src:'qch'},
+ {n:{en:'Hôpital Montfort: Emergency',fr:'Hôpital Montfort : Urgence'},need:['em'],area:'east',addr:'713 Montreal Road, Ottawa, ON K1K 0T2',
+  what:{en:'Emergency department, open to everyone of any age. Use the emergency entrance to the left of the main entrance.',fr:'Service d’urgence ouvert à tous, peu importe l’âge. Entrée de l’urgence à gauche de l’entrée principale.'},src:'mont',src2:'hosp'},
+ {n:{en:'CHEO: children’s emergency',fr:'CHEO : urgence pour enfants'},need:['em'],area:'south',addr:'401 Smyth Road, Ottawa, ON K1H 8L1',phones:[['main','613-737-7600']],
+  what:{en:'Emergency department for children and youth from birth to 18, open 24/7.',fr:'Urgence pour enfants et jeunes de 0 à 18 ans, ouverte 24 h/24, 7 j/7.'},src:'cheo',src2:'cheo2'},
+ {n:{en:'Health811',fr:'Santé811'},need:['advice','urgent','doctor','pharm'],area:'phone',phones:[['call','811'],['tty','711']],web:S.h811,
+  what:{en:'Free advice from a registered nurse, by phone or online chat, 24/7. The phone service is offered in English, French and many other languages. Its website can also find clinics, pharmacies and other services near you.',fr:'Conseils gratuits d’une infirmière autorisée, par téléphone ou clavardage, 24 h/24. Service téléphonique en français, en anglais et dans beaucoup d’autres langues. Le site aide aussi à trouver des cliniques et des pharmacies près de chez vous.'},src:'h811'},
+ {n:{en:'211: find a walk-in clinic',fr:'211 : trouver une clinique sans rendez-vous'},need:['urgent'],area:'phone',phones:[['call','211']],
+  what:{en:'CHEO suggests calling 211 to find a walk-in clinic when you can’t reach a regular doctor. Walk-in hours change often, so call before you go.',fr:'Le CHEO suggère d’appeler le 211 pour trouver une clinique sans rendez-vous si vous ne pouvez pas joindre de médecin. Les heures changent souvent, appelez avant d’y aller.'},src:'cheo2',change:1},
+ {n:{en:'Pharmacist: 28 minor ailments',fr:'Pharmacien : 28 petits problèmes de santé'},need:['pharm','urgent'],area:'phone',
+  what:{en:'Pharmacists can assess and prescribe for problems like pink eye, cold sores, simple UTIs, allergies, heartburn, sprains, rashes, head lice, warts, dry eyes and tension headaches. Free with a valid Ontario health card.',fr:'Les pharmaciens peuvent évaluer et prescrire pour la conjonctivite, les feux sauvages, les infections urinaires simples, les allergies, les brûlures d’estomac, les entorses, les éruptions, les poux, les verrues, les yeux secs et les maux de tête de tension. Gratuit avec une carte santé valide.'},src:'pharm',areaLabel:{en:'Most pharmacies',fr:'La plupart des pharmacies'}},
+ {n:{en:'Health Care Connect',fr:'Accès Soins'},need:['doctor'],area:'phone',phones:[['call','811'],['tty','711']],web:S.hcc,
+  what:{en:'Ontario’s free waiting list to be matched with a family doctor or nurse practitioner. Register by phone (811, 24/7) or online in English or French. You need an Ontario health card number. Urgent needs are matched first.',fr:'Liste d’attente gratuite de l’Ontario pour trouver un médecin de famille ou une infirmière praticienne. Inscription par téléphone (811, 24 h/24) ou en ligne, en français ou en anglais. Il faut un numéro de carte santé. Les besoins urgents passent en premier.'},src:'hcc'},
+ {n:{en:'Mental Health Crisis Line',fr:'Ligne de crise en santé mentale'},need:['mind'],area:'phone',phones:[['call','613-722-6914'],['free','1-866-996-0991']],
+  what:{en:'24/7, for people 16 and older in severe stress, with mental illness symptoms or thoughts of suicide.',fr:'24 h/24, pour les 16 ans et plus en grande détresse, avec des symptômes de maladie mentale ou des idées suicidaires.'},src:'royal'},
+ {n:{en:'988 Suicide Crisis Helpline',fr:'988 Ligne d’aide en cas de crise de suicide'},need:['mind'],area:'phone',phones:[['callText','988']],
+  what:{en:'Call or text, 24/7, anywhere in Canada, in English or French. For you, or if you are worried about someone.',fr:'Appel ou texto, 24 h/24, partout au Canada, en français ou en anglais. Pour vous, ou si vous êtes inquiet pour quelqu’un.'},src:'royal'},
+ {n:{en:'Distress Centre of Ottawa and Region',fr:'Centre de détresse d’Ottawa et de la région'},need:['mind'],area:'phone',phones:[['distress','613-238-3311']],
+  what:{en:'Confidential, non-judging support from someone who will listen.',fr:'Écoute confidentielle et sans jugement.'},src:'royal'},
+ {n:{en:'Youth Services Bureau crisis line',fr:'Ligne de crise du Bureau des services à la jeunesse'},need:['mind'],area:'phone',phones:[['call','613-260-2360'],['free','1-877-377-7775']],
+  what:{en:'24/7, for children and youth 18 and under. Parents and friends can call too.',fr:'24 h/24, pour les enfants et les jeunes de 18 ans et moins. Les parents et les amis peuvent aussi appeler.'},src:'royal'},
+ {n:{en:'Centretown Community Health Centre',fr:'Centre de santé communautaire du Centre-ville (Centretown)'},need:['doctor','ohip'],area:'central',addr:'420 Cooper Street, Ottawa, ON K2P 2N6',phones:[['main','613-233-4443'],['medical','613-233-4697']],
+  what:{en:'Primary care and health programs for people who live in its area and have no family doctor. Accepts clients without OHIP. Same-day and walk-in visits are for registered clients.',fr:'Soins primaires et programmes de santé pour les personnes qui habitent dans son secteur et n’ont pas de médecin de famille. Accepte des clients sans OHIP. Les visites le jour même sont pour les clients inscrits.'},src:'hl',src2:'chc',change:1},
+ {n:{en:'Somerset West Community Health Centre',fr:'Centre de santé communautaire Somerset Ouest'},need:['doctor'],area:'central',addr:'55 Eccles Street, Ottawa, ON K1R 6S3',phones:[['main','613-238-8210']],
+  what:{en:'Health and social services for people living between the Ottawa River and Carling Avenue, and between Bronson Avenue and Island Park Drive. No fees.',fr:'Services de santé et sociaux pour les personnes qui habitent entre la rivière des Outaouais et l’avenue Carling, et entre l’avenue Bronson et la promenade Island Park. Aucuns frais.'},src:'chc',src2:'hl',change:1},
+ {n:{en:'Sandy Hill Community Health Centre',fr:'Centre de santé communautaire Côte-de-Sable'},need:['doctor','ohip'],area:'central',addr:'221 Nelson Street, Ottawa, ON K1N 1C7',phones:[['main','613-789-1500']],
+  what:{en:'Health and social services. Has a Health Card Assistance Program to help people get an OHIP card. Near King Edward Avenue and Rideau Street.',fr:'Services de santé et sociaux. Offre un programme d’aide pour obtenir la carte santé (OHIP). Près de l’avenue King Edward et de la rue Rideau.'},src:'hl',src2:'chc',change:1},
+ {n:{en:'Carlington Community Health Centre',fr:'Centre de santé communautaire Carlington'},need:['doctor'],area:'west',addr:'900 Merivale Road, Ottawa, ON K1Z 5Z8',phones:[['main','613-722-4000'],['medical','613-722-2161']],
+  what:{en:'Primary care, counselling, nutrition and family programs for people living in its area. No fees.',fr:'Soins primaires, counselling, nutrition et programmes familiaux pour les résidents du secteur. Aucuns frais.'},src:'hl',src2:'alliance',change:1},
+ {n:{en:'Pinecrest-Queensway Community Health Centre',fr:'Centre de santé communautaire Pinecrest-Queensway'},need:['doctor'],area:'west',addr:'1365 Richmond Road, 2nd floor, Ottawa, ON K2B 6R7',phones:[['main','613-820-4922'],['medical','613-820-2001']],
+  what:{en:'Health and community services for all ages. Call to book.',fr:'Services de santé et communautaires pour tous les âges. Appelez pour un rendez-vous.'},src:'hl',src2:'alliance',change:1},
+ {n:{en:'South Nepean Community Health Centre',fr:'Centre de santé communautaire Nepean Sud'},need:['doctor'],area:'south',addr:'4100 Strandherd Drive, Suite 201, Ottawa, ON K2J 0V2',
+  what:{en:'A site of Pinecrest-Queensway Community Health Centre in Barrhaven. Call Pinecrest-Queensway (613-820-4922) to ask about services here.',fr:'Un site du Centre de santé communautaire Pinecrest-Queensway, à Barrhaven. Appelez Pinecrest-Queensway (613-820-4922) pour connaître les services.'},src:'alliance',src2:'chc',change:1},
+ {n:{en:'South-East Ottawa Community Health Centre',fr:'Centre de santé communautaire du Sud-Est d’Ottawa'},need:['doctor'],area:'south',addr:'1355 Bank Street, Suite 600, Ottawa, ON K1H 8K7',phones:[['main','613-737-5115'],['medical','613-737-4809']],
+  what:{en:'Medical and community services for people living in its area. Call to ask if you are eligible.',fr:'Services médicaux et communautaires pour les résidents du secteur. Appelez pour savoir si vous êtes admissible.'},src:'hl',src2:'alliance',change:1},
+ {n:{en:'Wabano Centre for Aboriginal Health',fr:'Centre Wabano pour la santé des Autochtones'},need:['doctor'],area:'east',addr:'299 Montreal Road, Ottawa, ON K1L 6B8',
+  what:{en:'Primary health care for First Nations, Inuit and Métis people.',fr:'Soins de santé primaires pour les Premières Nations, les Inuits et les Métis.'},src:'alliance',change:1},
+ {n:{en:'ServiceOntario: apply for OHIP',fr:'ServiceOntario : demande d’OHIP'},need:['ohip'],area:'phone',web:S.ohip,areaLabel:{en:'In person at a ServiceOntario centre',fr:'En personne dans un centre ServiceOntario'},
+  what:{en:'Apply in person with the registration form and three original documents: one for your status in Canada, one for your Ontario address, and one for your identity. No photocopies. There is no waiting period.',fr:'Faites votre demande en personne avec le formulaire et trois documents originaux : un pour votre statut au Canada, un pour votre adresse en Ontario et un pour votre identité. Pas de photocopies. Il n’y a pas de délai d’attente.'},src:'ohip'},
+ {n:{en:'Interim Federal Health Program (IFHP)',fr:'Programme fédéral de santé intérimaire (PFSI)'},need:['ohip'],area:'phone',phones:[['medavie','1-888-614-1880']],web:S.ifhpsearch,
+  what:{en:'Temporary federal coverage for refugees, refugee claimants and some other groups until provincial coverage starts. Basic care is free. Prescriptions cost $4 each. Use only providers registered with IFHP.',fr:'Couverture fédérale temporaire pour les réfugiés, les demandeurs d’asile et d’autres groupes, jusqu’à la couverture provinciale. Les soins de base sont gratuits. Les médicaments coûtent 4 $ chacun. Consultez seulement des professionnels inscrits au PFSI.'},src:'ifhp',src2:'ifhpsearch'},
+ {n:{en:'Ottawa Newcomer Health Centre',fr:'Centre de santé des nouveaux arrivants d’Ottawa'},need:['ohip','doctor'],area:'east',addr:'1980 Ogilvie Road, Suite 159, Ottawa, ON K1J 1K8',phones:[['main','613-691-0192']],
+  what:{en:'Temporary primary care for government-assisted refugees. Appointments only, no walk-ins. Monday to Friday, 9 a.m. to 5 p.m.',fr:'Soins primaires temporaires pour les réfugiés pris en charge par le gouvernement. Sur rendez-vous seulement. Du lundi au vendredi, de 9 h à 17 h.'},src:'onhc',change:1},
+ {n:{en:'Ottawa Public Health Sexual Health Clinic',fr:'Clinique de santé sexuelle de Santé publique Ottawa'},need:['sexual','ohip'],area:'central',addr:'179 Clarence Street, Ottawa, ON',phones:[['book','613-234-4641']],
+  what:{en:'STI testing and treatment, birth control, emergency contraception, HIV PrEP and PEP, and some vaccines. You don’t need OHIP. Appointments only: call Monday to Friday, 9 a.m. to noon and 1 to 3:30 p.m.',fr:'Dépistage et traitement des ITS, contraception, contraception d’urgence, PrEP et PPE pour le VIH, certains vaccins. Pas besoin de l’OHIP. Sur rendez-vous : appelez du lundi au vendredi, de 9 h à midi et de 13 h à 15 h 30.'},src:'oph',change:1},
+ {n:{en:'City of Ottawa dental clinic, Merivale',fr:'Clinique dentaire de la Ville d’Ottawa, Merivale'},need:['dental'],area:'west',addr:'1580 Merivale Road, Suite 400, Ottawa, ON',phones:[['main','613-580-9631']],
+  what:{en:'For children in Healthy Smiles Ontario, and urgent care for adults on Ontario Works or approved for city health supports.',fr:'Pour les enfants de Beaux sourires Ontario, et soins urgents pour les adultes du programme Ontario au travail ou approuvés pour l’aide de la Ville.'},src:'dent',change:1},
+ {n:{en:'City of Ottawa dental clinic, St. Laurent',fr:'Clinique dentaire de la Ville d’Ottawa, St-Laurent'},need:['dental'],area:'east',addr:'2525 St. Laurent Boulevard, Ottawa, ON',phones:[['main','613-580-9632']],
+  what:{en:'For children in Healthy Smiles Ontario, and urgent care for adults on Ontario Works or approved for city health supports.',fr:'Pour les enfants de Beaux sourires Ontario, et soins urgents pour les adultes du programme Ontario au travail ou approuvés pour l’aide de la Ville.'},src:'dent',change:1},
+ {n:{en:'Dental programs you may qualify for',fr:'Programmes dentaires auxquels vous pourriez avoir droit'},need:['dental'],area:'phone',phones:[['city','311']],
+  what:{en:'Healthy Smiles Ontario: free dental care for children 17 and under from lower-income families. Ontario Seniors Dental Care Program: free routine care for low-income seniors 65+. Canadian Dental Care Plan: for people with no dental insurance, family net income under $90,000, and a tax return filed in Canada. Low-income adults can call 311 to ask about urgent dental help.',fr:'Beaux sourires Ontario : soins gratuits pour les enfants de 17 ans et moins de familles à faible revenu. Programme ontarien de soins dentaires pour les aînés : soins gratuits pour les aînés de 65 ans et plus à faible revenu. Régime canadien de soins dentaires : sans assurance dentaire, revenu familial net de moins de 90 000 $, déclaration de revenus produite au Canada. Les adultes à faible revenu peuvent appeler le 311 pour l’aide dentaire urgente.'},src:'dent',src2:'cdcp'}
+];
+
+const T={
+ en:{sos:'Emergency? Chest pain, trouble breathing, heavy bleeding, someone may hurt themselves',title:'Find care in Ottawa, even without a family doctor',lead:'For people new to Ottawa. Choose what you need right now. You will see where to go, who to call, and what to bring.',ask:'What do you need right now?',places:'Places and services',area:'Part of the city',search:'Search',clear:'Show everything',
+  count:(n)=>n===1?'1 place or service':n+' places and services',empty:'Nothing matches. Try another part of the city, or call Health811 at 811.',
+  addr:'Address',phone:'Phone',web:'Website',where:'Where',map:'Open in maps',check:'Check before you go',src:'Source',checked:'checked Dec 22, 2026',
+  lab:{call:'Call',tty:'TTY',main:'Main line',medical:'Medical clinic',free:'Toll-free',callText:'Call or text',distress:'Distress line',book:'Book',medavie:'Medavie Blue Cross',city:'City of Ottawa'},
+  tagEm:'Emergency',tag24:'24/7',tagNoOhip:'No OHIP needed',
+  nd:'No family doctor yet? Do these four things',
+  ndsteps:[['Get your health card','If you are eligible, apply for OHIP in person at ServiceOntario. There is no waiting period.'],['Join Health Care Connect','Call 811 or register online. You will get a letter, then a referral when a doctor or nurse practitioner is found.'],['Check your community health centre','Find the centre for your neighbourhood in the list above. Call and ask if you can register.'],['Use care in the meantime','Health811 for advice, a pharmacist for small problems, a walk-in clinic for sick days, 911 for emergencies.']],
+  oh:'OHIP: Ontario’s health insurance',
+  ohtext:'<p>OHIP pays for medically needed care: family doctor visits, walk-in clinics, emergency room visits, tests and surgery. It does not pay for cosmetic surgery, and it does not usually pay for the dentist.</p><p><b>Who can get it.</b> You must be in Ontario at least 153 days in a 12-month period and make Ontario your main home. You must also be, for example, a Canadian citizen, a permanent resident, a convention refugee or protected person, or work full time in Ontario on a valid work permit for at least 6 months. See the full list on Ontario.ca.</p><p><b>How to apply.</b> In person at ServiceOntario, with three original documents. There is no longer a waiting period.</p>',
+  kb:'Know before you go',
+  tips:['Bring your health card if you have one. Bring photo ID if you don’t.','Bring a list of your medicines, or the bottles.','Bring any health records you have, like test results from another country.','Health811’s phone line offers service in many languages. You can ask for help in your language.','You can register with Health Care Connect in French. Ask any service if they can help you in French.','At a walk-in clinic or pharmacy, ask about cost first if you don’t have OHIP yet.','Write your question down before you call, so you don’t forget it.'],
+  disc:'General information, not medical advice. In an emergency, call 911. Places, hours and rules can change, so check before you go.',
+  srcT:'Where this information comes from',checkedT:'Every place and number here was checked on official websites on December 22, 2026. Things that change often are marked “Check before you go”.',made:'Made by Sahawat Nilwatcharamanee, Ottawa.'},
+ fr:{sos:'Urgence? Douleur à la poitrine, mal à respirer, saignement important, risque de se blesser',title:'Trouver des soins à Ottawa, même sans médecin de famille',lead:'Pour les nouveaux arrivants à Ottawa. Choisissez ce dont vous avez besoin. Vous verrez où aller, qui appeler et quoi apporter.',ask:'De quoi avez-vous besoin maintenant?',places:'Lieux et services',area:'Secteur de la ville',search:'Recherche',clear:'Tout afficher',
+  count:(n)=>n===1?'1 lieu ou service':n+' lieux et services',empty:'Aucun résultat. Essayez un autre secteur ou appelez Santé811 au 811.',
+  addr:'Adresse',phone:'Téléphone',web:'Site Web',where:'Où',map:'Ouvrir la carte',check:'Vérifiez avant d’y aller',src:'Source',checked:'vérifié le 22 déc. 2026',
+  lab:{call:'Composer',tty:'ATS',main:'Ligne principale',medical:'Clinique médicale',free:'Sans frais',callText:'Appel ou texto',distress:'Ligne d’écoute',book:'Rendez-vous',medavie:'Croix Bleue Medavie',city:'Ville d’Ottawa'},
+  tagEm:'Urgence',tag24:'24 h/24',tagNoOhip:'Sans OHIP',
+  nd:'Pas encore de médecin de famille? Faites ces quatre choses',
+  ndsteps:[['Obtenez votre carte santé','Si vous êtes admissible, demandez l’OHIP en personne à ServiceOntario. Il n’y a pas de délai d’attente.'],['Inscrivez-vous à Accès Soins','Composez le 811 ou inscrivez-vous en ligne. Vous recevrez une lettre, puis une recommandation quand un médecin ou une infirmière praticienne sera trouvé.'],['Contactez votre centre de santé communautaire','Trouvez le centre de votre quartier dans la liste ci-dessus. Appelez pour demander si vous pouvez vous inscrire.'],['Recevez des soins en attendant','Santé811 pour des conseils, le pharmacien pour les petits problèmes, une clinique sans rendez-vous quand vous êtes malade, le 911 en cas d’urgence.']],
+  oh:'L’OHIP : l’assurance santé de l’Ontario',
+  ohtext:'<p>L’OHIP paie les soins médicalement nécessaires : visites chez le médecin de famille, cliniques sans rendez-vous, urgences, examens et chirurgies. Il ne paie pas la chirurgie esthétique, et ne paie généralement pas le dentiste.</p><p><b>Qui y a droit.</b> Vous devez être en Ontario au moins 153 jours sur 12 mois et y avoir votre résidence principale. Vous devez aussi être, par exemple, citoyen canadien, résident permanent, réfugié au sens de la Convention ou personne protégée, ou travailler à temps plein en Ontario avec un permis de travail valide pour au moins 6 mois. Voir la liste complète sur Ontario.ca.</p><p><b>Comment faire la demande.</b> En personne à ServiceOntario, avec trois documents originaux. Il n’y a plus de délai d’attente.</p>',
+  kb:'À savoir avant d’y aller',
+  tips:['Apportez votre carte santé si vous en avez une. Sinon, une pièce d’identité avec photo.','Apportez la liste de vos médicaments, ou les contenants.','Apportez vos dossiers de santé, comme des résultats d’examens d’un autre pays.','La ligne téléphonique de Santé811 offre des services dans beaucoup de langues. Vous pouvez demander de l’aide dans votre langue.','Vous pouvez vous inscrire à Accès Soins en français. Demandez à chaque service s’il peut vous servir en français.','Dans une clinique ou une pharmacie, demandez le coût d’abord si vous n’avez pas encore l’OHIP.','Écrivez votre question avant d’appeler pour ne pas l’oublier.'],
+  disc:'Information générale, pas un avis médical. En cas d’urgence, composez le 911. Les lieux, les heures et les règles peuvent changer : vérifiez avant d’y aller.',
+  srcT:'D’où vient cette information',checkedT:'Chaque lieu et numéro a été vérifié sur des sites officiels le 22 décembre 2026. Ce qui change souvent est marqué « Vérifiez avant d’y aller ».',made:'Créé par Sahawat Nilwatcharamanee, Ottawa.'}
+};
+
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let lang='en',need=null;
+try{const s=localStorage.getItem('cf-lang');if(s==='fr'||s==='en')lang=s;}catch(e){}
+
+function mapUrl(a){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(a)}
+function tel(n){return 'tel:'+n.replace(/[^0-9+]/g,'')}
+
+function renderNeeds(){
+ $('needs').innerHTML=NEEDS.map(x=>`<button class="need${x.id==='em'?' em':''}" data-id="${x.id}" aria-pressed="${need===x.id}">${ICON[x.id]}<span>${esc(x[lang][0])}<small>${esc(x[lang][1])}</small></span></button>`).join('');
+}
+function renderAreas(){
+ const v=$('area').value||'all';
+ $('area').innerHTML=AREAS.map(a=>`<option value="${a.id}">${esc(a[lang])}</option>`).join('');
+ $('area').value=v;
+}
+function renderGuide(){
+ if(!need){$('guide').innerHTML='';return}
+ const g=GUIDE[need][lang];
+ const items=g.slice(1);
+ $('guide').innerHTML=`<div class="guide${need==='em'?' em':''}"><h3>${esc(g[0])}</h3>${items.length>1?'<ol>'+items.map(i=>`<li>${esc(i)}</li>`).join('')+'</ol>':`<p style="margin:4px 0 0">${esc(items[0])}</p>`}</div>`;
+}
+function card(p){
+ const t=T[lang];
+ const is24=/24\/7|24 h\/24/.test(p.what.en);
+ const tags=[];
+ if(p.red)tags.push(`<span class="tag red">${t.tagEm}</span>`);
+ if(is24)tags.push(`<span class="tag">${t.tag24}</span>`);
+ if(/without OHIP|don’t need OHIP|Accepts clients without/.test(p.what.en))tags.push(`<span class="tag">${t.tagNoOhip}</span>`);
+ if(p.change)tags.push(`<span class="tag warn">${t.check}</span>`);
+ const area=AREAS.find(a=>a.id===p.area);
+ const rows=[];
+ if(p.addr)rows.push(`<div><b>${t.addr}</b><span>${esc(p.addr)}<br><a href="${mapUrl(p.addr)}" target="_blank" rel="noopener">${t.map}</a></span></div>`);
+ else rows.push(`<div><b>${t.where}</b><span>${esc(p.areaLabel?p.areaLabel[lang]:area[lang])}</span></div>`);
+ (p.phones||[]).forEach(([k,n])=>rows.push(`<div><b>${esc(t.lab[k])}</b><a class="call" href="${tel(n)}">${esc(n)}</a></div>`));
+ if(p.web)rows.push(`<div><b>${t.web}</b><a href="${p.web}" target="_blank" rel="noopener">${esc(p.web.replace(/^https:\/\//,'').replace(/\/$/,'').slice(0,40))}${p.web.length>48?'…':''}</a></div>`);
+ const srcs=[p.src,p.src2].filter(Boolean).map(k=>`<a href="${S[k]}" target="_blank" rel="noopener">${esc(SRCNAME[k])}</a>`).join(' · ');
+ return `<article class="card">${tags.length?`<div class="tags">${tags.join('')}</div>`:''}<h3>${esc(p.n[lang])}</h3><p class="why">${esc(p.what[lang])}</p><div class="meta">${rows.join('')}</div><p class="src">${t.src}: ${srcs}, ${t.checked}</p></article>`;
+}
+function renderCards(){
+ const a=$('area').value,q=$('q').value.trim().toLowerCase();
+ const list=P.filter(p=>(!need||p.need.includes(need))&&(a==='all'||p.area===a||(a!=='phone'&&p.area==='phone'))&&(!q||(p.n.en+' '+p.n.fr+' '+p.what[lang]+' '+(p.addr||'')).toLowerCase().includes(q)));
+ $('count').textContent=T[lang].count(list.length);
+ $('cards').innerHTML=list.length?list.map(card).join(''):`<p class="empty">${esc(T[lang].empty)}</p>`;
+}
+function renderStatic(){
+ const t=T[lang];
+ document.documentElement.lang=lang;
+ ['sos','title','lead','ask','places','area','search','disc','made'].forEach(k=>{const e=$('t-'+k);if(e)e.textContent=t[k]});
+ $('t-nd').textContent=t.nd;$('t-oh').textContent=t.oh;$('t-kb').textContent=t.kb;$('t-src').textContent=t.srcT;$('t-checked').textContent=t.checkedT;
+ $('clear').textContent=t.clear;
+ $('ndsteps').innerHTML=t.ndsteps.map(([h,b])=>`<li><h3>${esc(h)}</h3><p style="margin:6px 0 0">${esc(b)}</p></li>`).join('');
+ $('ohtext').innerHTML=t.ohtext;
+ $('tips').innerHTML=t.tips.map(x=>`<li>${esc(x)}</li>`).join('');
+ $('srcs').innerHTML=Object.keys(SRCNAME).map(k=>`<li><a href="${S[k]}" target="_blank" rel="noopener">${esc(SRCNAME[k])}</a></li>`).join('');
+ $('l-en').setAttribute('aria-pressed',lang==='en');$('l-fr').setAttribute('aria-pressed',lang==='fr');
+ document.title=lang==='en'?'Newcomer care finder Ottawa':'Trouver des soins à Ottawa';
+}
+function all(){renderStatic();renderNeeds();renderAreas();renderGuide();renderCards()}
+
+$('needs').addEventListener('click',e=>{const b=e.target.closest('.need');if(!b)return;need=need===b.dataset.id?null:b.dataset.id;renderNeeds();renderGuide();renderCards();
+ if(need)$('finder').scrollIntoView({behavior:window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches?'auto':'smooth'})});
+$('area').addEventListener('change',renderCards);
+$('q').addEventListener('input',renderCards);
+$('clear').addEventListener('click',()=>{need=null;$('area').value='all';$('q').value='';renderNeeds();renderGuide();renderCards()});
+function setLang(l){lang=l;try{localStorage.setItem('cf-lang',l)}catch(e){}all()}
+$('l-en').addEventListener('click',()=>setLang('en'));
+$('l-fr').addEventListener('click',()=>setLang('fr'));
+all();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
