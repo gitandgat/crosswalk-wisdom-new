@@ -191,8 +191,8 @@ export const PROJECTS = [
     summary:
       "A plain-language guide for people new to Ottawa who don’t have a family doctor or OHIP yet. Pick what you need right now, filter by part of the city, and get places, phone numbers and next steps, in English or simple French.",
     points: [
-      "Nine common needs, from a sick child at night to dental care and mental health crisis lines",
-      "Every place and number checked on official government and hospital websites on December 22, 2026",
+      "Nine common needs, from being sick today to no OHIP yet, dental care and a mental health crisis",
+      "Places and numbers checked against official government and hospital sources on December 22, 2026",
       "Works on a phone, with an area filter, search and an English and French toggle",
     ],
     live: "/projects/newcomer-care-finder",
