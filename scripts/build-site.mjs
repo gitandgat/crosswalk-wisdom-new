@@ -4,7 +4,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { POEMS, ARTICLES, PROJECTS, WINTER_TALK } from "./site-content.mjs";
+import { POEMS, ARTICLES, PROJECTS, WINTER_TALK, DATA_REPORT } from "./site-content.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://www.crosswalkwisdom.com";
@@ -74,9 +74,10 @@ const HERO_SVG = `<svg class="sky" viewBox="0 0 1440 760" preserveAspectRatio="x
 <g transform="translate(1300 360)"><rect x="-5" y="40" width="10" height="200" fill="#2a2d38"/><path d="M-34 -14 L-14 -34 H14 L34 -14 V14 L14 34 H-14 L-34 14Z" fill="#b8322a"/><path d="M-34 -14 L-14 -34 H14 L34 -14 V0 H-34Z" fill="#cf4a3f"/><text y="6" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="15" fill="#fff">STOP</text></g>
 </svg>`;
 
+const LIVE_LABEL = { "winter-talk": "See the talk", "ottawa-mental-health": "Read the report" };
 const projectCard = (p) => `<article class="project"><span>${esc(p.topic)}</span><h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p>
 <ul>${p.points.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
-<div class="links"><a class="btn" href="${esc(p.live)}">${p.slug === "winter-talk" ? "See the talk" : "Try it"}</a><a class="btn ghost" href="${esc(p.code)}" rel="noopener">${p.slug === "winter-talk" ? "Files on GitHub" : "Code on GitHub"}</a></div></article>`;
+<div class="links"><a class="btn" href="${esc(p.live)}">${LIVE_LABEL[p.slug] || "Try it"}</a>${p.code ? `<a class="btn ghost" href="${esc(p.code)}" rel="noopener">${p.slug === "winter-talk" ? "Files on GitHub" : "Code on GitHub"}</a>` : ""}</div></article>`;
 
 const poemFirstLines = (p) => p.stanzas[0].slice(0, 2).join(" ");
 const articleCard = (a) => `<a class="card" href="/articles/${a.slug}"><span>${esc(a.topic)}</span><h3>${esc(a.title)}</h3><p>${esc(a.dek)}</p></a>`;
@@ -219,13 +220,36 @@ function winterTalk() {
   return page({ title: "Staying active through an Ottawa winter", description: "A free 45-minute talk for beginners on simple, safe ways to keep moving through an Ottawa winter.", pathname: "/projects/winter-talk", body, type: "article" });
 }
 
+function dataReport() {
+  const r = DATA_REPORT;
+  const fig = ([src, alt]) => `<figure style="margin:28px 0"><img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" style="width:100%;height:auto;border-radius:8px;background:#fff"></figure>`;
+  const body = `<header class="top"><div class="wrap narrow"><span class="topic">Project · Public health data</span><h1>How are Ottawa adults feeling?</h1><p>A short report on adult mental health in Ottawa, 2015 to 2024.</p><p class="meta">${NAME}</p></div></header>
+<main class="band"><article class="wrap narrow prose">
+<h2>The question</h2>
+<p>${esc(r.question)}</p>
+<h2>The data</h2>
+<p>${esc(r.data)}</p>
+<h2>What the data shows</h2>
+<ol>${r.findings.map(([a, b]) => `<li><b>${esc(a)}.</b> ${esc(b)}</li>`).join("")}</ol>
+${r.charts.map(fig).join("\n")}
+<h2>What it could mean for a program</h2>
+<ul>${r.program.map(([a, b]) => `<li><b>${esc(a)}:</b> ${esc(b)}</li>`).join("")}</ul>
+<h2>Limits</h2>
+<ul>${r.limits.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+<aside class="sources"><h2>Source</h2><p>Statistics Canada. <a href="${esc(r.source)}" rel="noopener">Table 13-10-0972-01, Health characteristics, two-year period estimates</a>. Released May 6, 2026. Used under the Statistics Canada Open Licence.</p>
+<p>Analysis and charts made in Python. The code and data are available on request.</p></aside>
+</article></main>
+<section class="band dark"><div class="wrap"><h2>Working on community health in Ottawa?</h2><p>I’d be glad to talk about this report or help plan a program that responds to it.</p><div class="btns"><a class="btn" href="${LINKEDIN}" rel="noopener">Message me on LinkedIn</a></div></div></section>`;
+  return page({ title: "How are Ottawa adults feeling? A health data report", description: "Adult mental health in Ottawa from 2015 to 2024, from Statistics Canada survey data: who is most affected and what it could mean for health promotion.", pathname: "/projects/ottawa-mental-health", body, type: "article" });
+}
+
 function notFound() {
   const body = `<header class="top"><div class="wrap"><h1>This page has moved</h1><p>The page you were looking for isn’t here any more.</p><div class="btns"><a class="btn" href="/">Go to the home page</a></div></div></header>`;
   return page({ title: "Page not found", description: "Page not found.", pathname: "/404", body });
 }
 
 function sitemap() {
-  const urls = ["/", "/projects/newcomer-care-finder", "/projects/winter-talk", "/projects/gym-rapport", "/poems", "/articles", ...POEMS.map((p) => `/poems/${p.slug}`), ...ARTICLES.map((a) => `/articles/${a.slug}`), "/glute", "/glute/program"];
+  const urls = ["/", "/projects/newcomer-care-finder", "/projects/winter-talk", "/projects/gym-rapport", "/projects/ottawa-mental-health", "/poems", "/articles", ...POEMS.map((p) => `/poems/${p.slug}`), ...ARTICLES.map((a) => `/articles/${a.slug}`), "/glute", "/glute/program"];
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map((u) => `  <url><loc>${SITE}${u}</loc></url>`).join("\n")}
@@ -244,6 +268,7 @@ POEMS.forEach((p, i) => out(`public/poems/${p.slug}.html`, poemPage(p, i)));
 out("public/articles/index.html", articlesIndex());
 ARTICLES.forEach((a) => out(`public/articles/${a.slug}.html`, articlePage(a)));
 out("public/projects/winter-talk.html", winterTalk());
+out("public/projects/ottawa-mental-health.html", dataReport());
 out("public/404.html", notFound());
 out("public/sitemap.xml", sitemap());
 console.log(`Built site: home, ${POEMS.length} poems, ${ARTICLES.length} articles.`);

@@ -226,6 +226,19 @@ export const PROJECTS = [
     live: "/projects/gym-rapport",
     code: `${GITHUB}/gym-rapport-companion`,
   },
+  {
+    slug: "ottawa-mental-health",
+    topic: "Public health data",
+    title: "How are Ottawa adults feeling? A health data report",
+    summary:
+      "A short report on adult mental health in Ottawa from 2015 to 2024, using Statistics Canada’s Community Health Survey. It shows who is most affected, what that could mean for a health promotion program, and the limits of the data.",
+    points: [
+      "Adults rating their mental health very good or excellent fell from 72% to 50%",
+      "Young adults aged 18 to 34 have the lowest ratings, and the weakest sense of belonging",
+      "Three clear charts, analysed in Python, with sources and limits stated plainly",
+    ],
+    live: "/projects/ottawa-mental-health",
+  },
 ];
 
 // The winter talk page (/projects/winter-talk). Taken from the talk outline and slides.
@@ -248,4 +261,36 @@ export const WINTER_TALK = {
   ],
   safety:
     "This is general health education, not medical advice. Anyone with a health condition is invited to check with their own doctor or nurse practitioner before starting new exercise.",
+};
+
+// The data report page (/projects/ottawa-mental-health). Every number comes from
+// Statistics Canada Table 13-10-0972-01 (released 2026-05-06). See the report's README.
+export const DATA_REPORT = {
+  question: "How has adult mental health in Ottawa changed from 2015 to 2024, and who is most affected?",
+  data:
+    "Statistics Canada’s Canadian Community Health Survey, published in Table 13-10-0972-01 (released May 6, 2026). People rate their own mental health, and each estimate pools two years of answers. I compared Ottawa with Ontario and Canada, and split Ottawa by age group.",
+  findings: [
+    ["Fewer Ottawa adults feel mentally well", "In 2015–2016, 72% of Ottawa adults said their mental health was very good or excellent. By 2023–2024, it was 50%. The confidence ranges for the two periods do not overlap, so this is a real change."],
+    ["More adults are struggling", "The share who rate their mental health as fair or poor tripled, from 6% to 19%."],
+    ["Ottawa follows Ontario and Canada", "Ottawa (50%) is close to Ontario (51%) and Canada (54%). The drop is not only an Ottawa problem."],
+    ["Young adults have the lowest ratings", "Only 39% of adults aged 18 to 34 rate their mental health very good or excellent, and almost one in three (32%) rate it fair or poor."],
+    ["Fewer people feel they belong", "A strong sense of belonging to the local community fell from 69% to 59%, and from 64% to 49% among adults aged 18 to 34."],
+  ],
+  charts: [
+    ["/projects/ottawa-mental-health/01_mental_health_trend.png", "Line chart: the share of adults rating their mental health very good or excellent fell from 72.3% to 49.7% in Ottawa between 2015–2016 and 2023–2024, close to Ontario (51.3%) and Canada (53.7%)."],
+    ["/projects/ottawa-mental-health/02_mental_health_by_age.png", "Dot chart by age group in Ottawa, 2015–2016 to 2023–2024: ages 18–34 fell from 63% to 39%, 35–49 from 75% to 46%, 50–64 from 77% to 57%, and 65+ from 78% to 62%."],
+    ["/projects/ottawa-mental-health/03_belonging_by_age.png", "Dot chart of strong sense of belonging in Ottawa by age group: ages 18–34 fell from 64% to 49%, 35–49 from 70% to 64%, 50–64 from 68% to 56%, and 65+ from 77% to 70%."],
+  ],
+  program: [
+    ["Who to reach first", "Adults aged 18 to 34, who have both the lowest mental health ratings and the weakest sense of belonging."],
+    ["What to offer", "Low-barrier ways to connect, such as group walks, community classes or peer groups, with clear information on where to get mental health support."],
+    ["How to measure success", "Ask participants the same two survey questions before and after, so results can be compared with the city-wide numbers."],
+  ],
+  limits: [
+    "Answers are self-reported, not diagnoses.",
+    "In 2020 the survey was paused for six months and switched to phone interviews only, and fewer people answered. Changes after 2019 may partly reflect how the survey was run.",
+    "Age-group numbers come from smaller samples and are less precise.",
+    "The data shows a pattern. It does not prove that low belonging causes poor mental health, or that any one program would fix it.",
+  ],
+  source: "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1310097201",
 };
