@@ -125,6 +125,19 @@ function home() {
   <p>Short, practical pieces on community health, movement and wellbeing.</p>
   <div class="cards">${ARTICLES.map(articleCard).join("")}</div>
 </div></section>
+<section id="desk-reset" class="band dawn-soft"><div class="wrap two">
+  <div>
+    <h2>Free guide: The 3-Minute Desk Reset</h2>
+    <p>Six simple moves you can do in your chair, in your work clothes, between emails. No mat, no sweat. It also has a few quick desk setup tips and a small card to keep by your screen.</p>
+    <p>Leave your email and I’ll send it to you right away, plus one idea for moving and feeling better at work from time to time. You can unsubscribe any time.</p>
+    <p><a href="/guides/the-3-minute-desk-reset.pdf">Or download the guide now (PDF)</a></p>
+    <p><small>General movement information, not personal medical advice. Stop if anything hurts.</small></p>
+  </div>
+  <div>
+    <script type="text/javascript" class="encharge-form-embed-script" src="https://resources-app.encharge.io/embed-production.min.js"></script>
+    <div class="encharge-form-embed" data-encharge-form-id="78668027-b6ca-47a1-acde-694844bf5fd3"></div>
+  </div>
+</div></section>
 <section id="free-guide" class="band"><div class="wrap two">
   <div>
     <h2>Free guide: Get more from your next massage</h2>
