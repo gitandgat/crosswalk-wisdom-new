@@ -269,13 +269,28 @@ ${r.charts.map(fig).join("\n")}
   return page({ title: "How are Ottawa adults feeling? A health data report", description: "Adult mental health in Ottawa from 2015 to 2024, from Statistics Canada survey data: who is most affected and what it could mean for health promotion.", pathname: "/projects/ottawa-mental-health", body, type: "article" });
 }
 
+function aiSprint() {
+  const body = `<header class="top"><div class="wrap narrow"><span class="topic">Small group · Ottawa</span><h1>Get 5 hours a week back with AI, without losing your voice.</h1><p class="meta">${NAME}</p></div></header>
+<main class="band"><div class="wrap two">
+  <div class="prose">
+    <p>A small group for Ottawa trainers, massage therapists, Pilates studios and clinics. In 14 days, you’ll hand three of your most draining tasks to AI: client emails, social posts and booking replies. The first group starts in late January, with 6 seats at a founding price.</p>
+  </div>
+  <div>
+    <script type="text/javascript" class="encharge-form-embed-script" src="https://resources-app.encharge.io/embed-production.min.js"></script>
+    <div class="encharge-form-embed" data-encharge-form-id="fbf868de-c477-4dc2-bc2f-9f91ff437174"></div>
+    <p><small>I’ll email you about the AI Sprint and send short AI tips for wellness businesses. You can unsubscribe anytime.</small></p>
+  </div>
+</div></main>`;
+  return page({ title: "AI Sprint for Ottawa wellness pros", description: "A small group for Ottawa trainers, massage therapists, Pilates studios and clinics: hand three draining tasks to AI in 14 days, without losing your voice.", pathname: "/ai-sprint", body });
+}
+
 function notFound() {
   const body = `<header class="top"><div class="wrap"><h1>This page has moved</h1><p>The page you were looking for isn’t here any more.</p><div class="btns"><a class="btn" href="/">Go to the home page</a></div></div></header>`;
   return page({ title: "Page not found", description: "Page not found.", pathname: "/404", body });
 }
 
 function sitemap() {
-  const urls = ["/", "/projects/newcomer-care-finder", "/projects/winter-talk", "/projects/gym-rapport", "/projects/ottawa-mental-health", "/poems", "/articles", ...POEMS.map((p) => `/poems/${p.slug}`), ...ARTICLES.map((a) => `/articles/${a.slug}`), "/glute", "/glute/program"];
+  const urls = ["/", "/projects/newcomer-care-finder", "/projects/winter-talk", "/projects/gym-rapport", "/projects/ottawa-mental-health", "/ai-sprint", "/poems", "/articles", ...POEMS.map((p) => `/poems/${p.slug}`), ...ARTICLES.map((a) => `/articles/${a.slug}`), "/glute", "/glute/program"];
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map((u) => `  <url><loc>${SITE}${u}</loc></url>`).join("\n")}
@@ -295,6 +310,7 @@ out("public/articles/index.html", articlesIndex());
 ARTICLES.forEach((a) => out(`public/articles/${a.slug}.html`, articlePage(a)));
 out("public/projects/winter-talk.html", winterTalk());
 out("public/projects/ottawa-mental-health.html", dataReport());
+out("public/ai-sprint.html", aiSprint());
 out("public/404.html", notFound());
 out("public/sitemap.xml", sitemap());
 console.log(`Built site: home, ${POEMS.length} poems, ${ARTICLES.length} articles.`);
