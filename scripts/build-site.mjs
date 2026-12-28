@@ -125,6 +125,18 @@ function home() {
   <p>Short, practical pieces on community health, movement and wellbeing.</p>
   <div class="cards">${ARTICLES.map(articleCard).join("")}</div>
 </div></section>
+<section id="learn-with-me" class="band"><div class="wrap two">
+  <div>
+    <h2>Learn anatomy with me</h2>
+    <p>I trained and worked as a doctor. Now I’m learning massage, and I’m sharing what I learn every week, free. Join and I’ll send you the neck muscle cheat sheet right away: seven neck muscles on one page, with real 3D anatomy pictures.</p>
+    <p><a href="/learn-with-me">More about learning with me</a> · <a href="/guides/neck-muscle-cheat-sheet.pdf">Or download the cheat sheet now (PDF)</a></p>
+    <p><small>Anatomy study support, not treatment advice. You can unsubscribe any time.</small></p>
+  </div>
+  <div>
+    <script type="text/javascript" class="encharge-form-embed-script" src="https://resources-app.encharge.io/embed-production.min.js"></script>
+    <div class="encharge-form-embed" data-encharge-form-id="5fbb807a-8bee-4237-b9bd-228aff6484fd"></div>
+  </div>
+</div></section>
 <section id="desk-reset" class="band dawn-soft"><div class="wrap two">
   <div>
     <h2>Free guide: The 3-Minute Desk Reset</h2>
@@ -284,13 +296,37 @@ function aiSprint() {
   return page({ title: "AI Sprint for Ottawa wellness pros", description: "A small group for Ottawa trainers, massage therapists, Pilates studios and clinics: hand three draining tasks to AI in 14 days, without losing your voice.", pathname: "/ai-sprint", body });
 }
 
+function learnWithMe() {
+  const body = `<header class="top"><div class="wrap narrow"><span class="topic">Free · For massage students</span><h1>Learn anatomy with me while I learn massage.</h1><p class="meta">${NAME}</p></div></header>
+<main class="band"><div class="wrap two">
+  <div class="prose">
+    <p>I trained and worked as a doctor. Now I’m learning massage, and I’m sharing what I learn every week, free.</p>
+    <p>Anatomy can be the most overwhelming part of learning massage. Too many muscles, textbooks that don’t match what you feel under your hands, and it all slips away a week later.</p>
+    <p>Each week I’ll send you one muscle explained simply, with real 3D anatomy pictures, plus one study tip and an honest note about how learning massage is going for me.</p>
+    <h2>When you join, you get</h2>
+    <ul>
+      <li><b>The neck muscle cheat sheet:</b> seven neck muscles on one page, where they attach, what they do, where their pain can spread and how to find them.</li>
+      <li><b>One short email a week</b> with one muscle and one study tip.</li>
+      <li><b>First word</b> if I build a small anatomy course for massage students.</li>
+    </ul>
+    <p><a href="/guides/neck-muscle-cheat-sheet.pdf">Or download the cheat sheet now (PDF)</a></p>
+    <p><small>This is study support. It doesn’t replace your school’s training or your instructors, and it isn’t treatment advice. You can unsubscribe any time. Anatomy pictures are renders of a real 3D anatomy model, credited on the sheet.</small></p>
+  </div>
+  <div>
+    <script type="text/javascript" class="encharge-form-embed-script" src="https://resources-app.encharge.io/embed-production.min.js"></script>
+    <div class="encharge-form-embed" data-encharge-form-id="5fbb807a-8bee-4237-b9bd-228aff6484fd"></div>
+  </div>
+</div></main>`;
+  return page({ title: "Learn anatomy with me", description: "Free weekly anatomy notes for massage students from a former physician who is learning massage, plus a free neck muscle cheat sheet.", pathname: "/learn-with-me", body });
+}
+
 function notFound() {
   const body = `<header class="top"><div class="wrap"><h1>This page has moved</h1><p>The page you were looking for isn’t here any more.</p><div class="btns"><a class="btn" href="/">Go to the home page</a></div></div></header>`;
   return page({ title: "Page not found", description: "Page not found.", pathname: "/404", body });
 }
 
 function sitemap() {
-  const urls = ["/", "/projects/newcomer-care-finder", "/projects/winter-talk", "/projects/gym-rapport", "/projects/ottawa-mental-health", "/ai-sprint", "/poems", "/articles", ...POEMS.map((p) => `/poems/${p.slug}`), ...ARTICLES.map((a) => `/articles/${a.slug}`), "/glute", "/glute/program"];
+  const urls = ["/", "/projects/newcomer-care-finder", "/projects/winter-talk", "/projects/gym-rapport", "/projects/ottawa-mental-health", "/ai-sprint", "/learn-with-me", "/poems", "/articles", ...POEMS.map((p) => `/poems/${p.slug}`), ...ARTICLES.map((a) => `/articles/${a.slug}`), "/glute", "/glute/program"];
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map((u) => `  <url><loc>${SITE}${u}</loc></url>`).join("\n")}
@@ -311,6 +347,7 @@ ARTICLES.forEach((a) => out(`public/articles/${a.slug}.html`, articlePage(a)));
 out("public/projects/winter-talk.html", winterTalk());
 out("public/projects/ottawa-mental-health.html", dataReport());
 out("public/ai-sprint.html", aiSprint());
+out("public/learn-with-me.html", learnWithMe());
 out("public/404.html", notFound());
 out("public/sitemap.xml", sitemap());
 console.log(`Built site: home, ${POEMS.length} poems, ${ARTICLES.length} articles.`);
