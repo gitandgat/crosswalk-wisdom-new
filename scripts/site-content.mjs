@@ -239,6 +239,47 @@ export const PROJECTS = [
     ],
     live: "/projects/ottawa-mental-health",
   },
+  {
+    slug: "belong-in-ottawa",
+    topic: "Program planning and evaluation",
+    title: "Belong in Ottawa: a program plan for young adults",
+    summary:
+      "A health promotion program plan built on my mental health data report: an 8-week, free group program to help Ottawa adults aged 18 to 34 feel they belong, with a logic model, an evaluation plan and a budget. In English and French.",
+    points: [
+      "SMART objectives, a week-by-week plan and an equity plan for newcomers, students and people on low incomes",
+      "An evaluation that asks the same questions as Statistics Canada, so results can be compared with city-wide numbers",
+      "Built on published research on group programs for young adults, with its limits stated plainly",
+    ],
+    live: "/projects/belong-in-ottawa",
+    fr: "/projects/belong-in-ottawa-fr",
+  },
+  {
+    slug: "food-insecurity-ottawa",
+    topic: "Situational assessment and policy",
+    title: "Food insecurity in Ottawa: an assessment and policy brief",
+    summary:
+      "About 1 in 5 Ottawa households were food insecure in 2025. This brief looks at who is affected, why income is the root cause, what a health promotion team can do locally, and how to measure progress. In English and French.",
+    points: [
+      "Built from Ottawa Public Health, Public Health Ontario, Ottawa Food Bank and PROOF data",
+      "Local actions, from screening and tax-filing help to plain-language information",
+      "Advocacy points in line with Ottawa Public Health’s position",
+    ],
+    live: "/projects/food-insecurity-ottawa",
+    fr: "/projects/food-insecurity-ottawa-fr",
+  },
+  {
+    slug: "food-money-help",
+    topic: "Plain-language health materials",
+    title: "Short on money for food? A one-page handout",
+    summary:
+      "A plain-language handout in English and French for Ottawa residents: where to get food this week, why filing taxes every year keeps benefit payments coming, and how to get free tax help.",
+    points: [
+      "Written at about a grade 6 reading level, one action per line",
+      "Every service, phone number and income guide checked on official websites in December 2026",
+      "Puts two recommendations from the food insecurity brief into practice",
+    ],
+    live: "/projects/food-money-help",
+  },
 ];
 
 // The winter talk page (/projects/winter-talk). Taken from the talk outline and slides.

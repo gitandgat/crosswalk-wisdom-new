@@ -1,7 +1,7 @@
 // Builds the personal site's static pages from scripts/site-content.mjs:
 //   index.html (home, Vite entry), public/poems/*, public/articles/*, public/404.html, public/sitemap.xml
 // Runs before every build (see "prebuild" in package.json).
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { POEMS, ARTICLES, PROJECTS, WINTER_TALK, DATA_REPORT } from "./site-content.mjs";
@@ -21,10 +21,10 @@ const fmtDate = (iso) => {
 const DARK = [["#14171f", "#1d222e"], ["#161a24", "#232838"], ["#191e2b", "#2b3046"], ["#1f2436", "#3a3852"], ["#272b42", "#50415a"], ["#30314b", "#6b4b5b"], ["#30314b", "#6b4b5b"], ["#30314b", "#6b4b5b"]];
 const LIGHT = [["#f3d4b3", "#f3c48f"], ["#f0d9c0", "#f7d98f"], ["#FAF7F2", "#f7e3b8"]];
 
-function page({ title, description, pathname, body, ogImage = "/og.png", type = "website" }) {
+function page({ title, description, pathname, body, ogImage = "/og.png", type = "website", lang = "en" }) {
   const full = title === NAME ? NAME : `${title} · ${NAME}`;
   return `<!doctype html>
-<html lang="en">
+<html lang="${lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -74,10 +74,10 @@ const HERO_SVG = `<svg class="sky" viewBox="0 0 1440 760" preserveAspectRatio="x
 <g transform="translate(1300 360)"><rect x="-5" y="40" width="10" height="200" fill="#2a2d38"/><path d="M-34 -14 L-14 -34 H14 L34 -14 V14 L14 34 H-14 L-34 14Z" fill="#b8322a"/><path d="M-34 -14 L-14 -34 H14 L34 -14 V0 H-34Z" fill="#cf4a3f"/><text y="6" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="15" fill="#fff">STOP</text></g>
 </svg>`;
 
-const LIVE_LABEL = { "winter-talk": "See the talk", "ottawa-mental-health": "Read the report" };
+const LIVE_LABEL = { "winter-talk": "See the talk", "ottawa-mental-health": "Read the report", "belong-in-ottawa": "Read the plan", "food-insecurity-ottawa": "Read the brief", "food-money-help": "See the handout" };
 const projectCard = (p) => `<article class="project"><span>${esc(p.topic)}</span><h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p>
 <ul>${p.points.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
-<div class="links"><a class="btn" href="${esc(p.live)}">${LIVE_LABEL[p.slug] || "Try it"}</a>${p.code ? `<a class="btn ghost" href="${esc(p.code)}" rel="noopener">${p.slug === "winter-talk" ? "Files on GitHub" : "Code on GitHub"}</a>` : ""}</div></article>`;
+<div class="links"><a class="btn" href="${esc(p.live)}">${LIVE_LABEL[p.slug] || "Try it"}</a>${p.fr ? `<a class="btn ghost" href="${esc(p.fr)}" lang="fr">En français</a>` : ""}${p.code ? `<a class="btn ghost" href="${esc(p.code)}" rel="noopener">${p.slug === "winter-talk" ? "Files on GitHub" : "Code on GitHub"}</a>` : ""}</div></article>`;
 
 const poemFirstLines = (p) => p.stanzas[0].slice(0, 2).join(" ");
 const articleCard = (a) => `<a class="card" href="/articles/${a.slug}"><span>${esc(a.topic)}</span><h3>${esc(a.title)}</h3><p>${esc(a.dek)}</p></a>`;
@@ -281,6 +281,62 @@ ${r.charts.map(fig).join("\n")}
   return page({ title: "How are Ottawa adults feeling? A health data report", description: "Adult mental health in Ottawa from 2015 to 2024, from Statistics Canada survey data: who is most affected and what it could mean for health promotion.", pathname: "/projects/ottawa-mental-health", body, type: "article" });
 }
 
+// Long project pages (program plan, food brief). Their bodies are HTML made from the
+// project documents and kept in scripts/project-pages/<name>.<lang>.html.
+const fragment = (name) => readFileSync(path.join(root, "scripts/project-pages", name), "utf8");
+const DOC_PAGES = [
+  {
+    slug: "belong-in-ottawa", file: "belong",
+    en: { topic: "Project · Program planning and evaluation", title: "Belong in Ottawa", sub: "A program plan for young adults, with a logic model and an evaluation plan.", description: "A health promotion program plan for Ottawa adults aged 18 to 34: an 8-week group program on belonging, with objectives, a logic model, an evaluation plan and a budget." },
+    fr: { topic: "Projet · Planification et évaluation de programme", title: "Bien ici, à Ottawa", sub: "Un plan de programme pour les jeunes adultes, avec modèle logique et plan d’évaluation.", description: "Un plan de programme de promotion de la santé pour les adultes de 18 à 34 ans à Ottawa : un programme de groupe de 8 semaines sur le sentiment d’appartenance, avec objectifs, modèle logique, plan d’évaluation et budget." },
+  },
+  {
+    slug: "food-insecurity-ottawa", file: "food",
+    en: { topic: "Project · Situational assessment and policy", title: "Food insecurity in Ottawa", sub: "A situational assessment and policy brief.", description: "About 1 in 5 Ottawa households were food insecure in 2025. Who is affected, why income is the root cause, and what health promotion can do." },
+    fr: { topic: "Projet · Analyse de situation et politiques", title: "L’insécurité alimentaire à Ottawa", sub: "Analyse de situation et note d’orientation.", description: "Environ 1 ménage sur 5 à Ottawa vivait de l’insécurité alimentaire en 2025. Qui est touché, pourquoi le revenu est la cause profonde, et ce que la promotion de la santé peut faire." },
+  },
+];
+const CTA = {
+  en: `<section class="band dark"><div class="wrap"><h2>Working on community health in Ottawa?</h2><p>I’d be glad to talk about this work.</p><div class="btns"><a class="btn" href="${LINKEDIN}" rel="noopener">Message me on LinkedIn</a></div></div></section>`,
+  fr: `<section class="band dark"><div class="wrap"><h2>Vous travaillez en santé communautaire à Ottawa?</h2><p>Je serais heureux d’en parler avec vous.</p><div class="btns"><a class="btn" href="${LINKEDIN}" rel="noopener">M’écrire sur LinkedIn</a></div></div></section>`,
+};
+function docPage(d, lang) {
+  const t = d[lang];
+  const other = lang === "en" ? `<a class="lang" href="/projects/${d.slug}-fr" lang="fr">Lire en français</a>` : `<a class="lang" href="/projects/${d.slug}" lang="en">Read in English</a>`;
+  const meta = lang === "en" ? `${NAME} · December 2026` : `${NAME} · décembre 2026`;
+  const body = `<header class="top"><div class="wrap narrow"><span class="topic">${esc(t.topic)}</span><h1>${esc(t.title)}</h1><p>${esc(t.sub)}</p><p class="meta">${meta}</p>${other}</div></header>
+<main class="band"><article class="wrap narrow prose">
+${fragment(`${d.file}.${lang}.html`)}
+</article></main>
+${CTA[lang]}`;
+  return page({ title: t.title, description: t.description, pathname: lang === "en" ? `/projects/${d.slug}` : `/projects/${d.slug}-fr`, body, type: "article", lang });
+}
+
+function handoutPage() {
+  const pdf = "/projects/food-money-help/Food_and_money_help_Ottawa_EN_FR.pdf";
+  const body = `<header class="top"><div class="wrap narrow"><span class="topic">Project · Plain-language health materials · Projet · Documents en langage clair</span><h1>Short on money for food?</h1><p lang="fr">Il vous manque de l’argent pour manger?</p><p class="meta">${NAME} · December 2026</p></div></header>
+<main class="band"><article class="wrap narrow prose">
+<p>A one-page handout for Ottawa residents, with one page in English and one in French. It covers three steps people can act on: where to get food this week, why filing taxes every year keeps benefit payments coming, and how to get free help with taxes.</p>
+<div class="btns"><a class="btn" href="${pdf}">Download the handout (PDF, English and French)</a></div>
+<h2>How I made it</h2>
+<ul>
+<li><b>Plain language:</b> short sentences and one action per line. The English text scores about grade 5.5 on the Flesch-Kincaid scale.</li>
+<li><b>Low stigma:</b> the closing line says that asking for help is normal.</li>
+<li><b>Written for French readers:</b> the French page uses the official French names of programs, such as the Allocation canadienne pour l’épicerie et les besoins essentiels and the Comptoirs d’impôts gratuits.</li>
+<li><b>Checked and dated:</b> every service, phone number and income guide was checked on official websites on December 29, 2026: the Ottawa Food Bank, 211 Canada and the Canada Revenue Agency.</li>
+<li><b>Linked to evidence:</b> it puts two recommendations from my <a href="/projects/food-insecurity-ottawa">food insecurity brief</a> into practice.</li>
+</ul>
+<h2 lang="fr">En français</h2>
+<div lang="fr">
+<p>Un feuillet d’une page pour les résidents d’Ottawa, avec une page en anglais et une page en français. Il présente trois étapes concrètes : où trouver de la nourriture cette semaine, pourquoi faire sa déclaration de revenus chaque année permet de continuer à recevoir des prestations, et comment obtenir de l’aide gratuite pour ses impôts.</p>
+<p>Langage clair, une action par ligne, noms officiels des programmes en français, et toutes les coordonnées vérifiées sur des sites officiels le 29 décembre 2026. <a href="${pdf}">Télécharger le feuillet (PDF, français et anglais)</a>.</p>
+</div>
+<aside class="sources"><p>A health promotion work sample. Not an official publication of any organization. Services and phone numbers change, so check them before printing.</p></aside>
+</article></main>
+${CTA.en}`;
+  return page({ title: "Short on money for food? A one-page handout", description: "A plain-language handout in English and French: where to get food in Ottawa this week, and how to get the benefits you may be owed by filing taxes for free.", pathname: "/projects/food-money-help", body, type: "article" });
+}
+
 function aiSprint() {
   const body = `<header class="top"><div class="wrap narrow"><span class="topic">Small group · Ottawa</span><h1>Get 5 hours a week back with AI, without losing your voice.</h1><p class="meta">${NAME}</p></div></header>
 <main class="band"><div class="wrap two">
@@ -326,7 +382,7 @@ function notFound() {
 }
 
 function sitemap() {
-  const urls = ["/", "/projects/newcomer-care-finder", "/projects/winter-talk", "/projects/gym-rapport", "/projects/ottawa-mental-health", "/ai-sprint", "/learn-with-me", "/poems", "/articles", ...POEMS.map((p) => `/poems/${p.slug}`), ...ARTICLES.map((a) => `/articles/${a.slug}`), "/glute", "/glute/program"];
+  const urls = ["/", "/projects/newcomer-care-finder", "/projects/winter-talk", "/projects/gym-rapport", "/projects/ottawa-mental-health", "/projects/belong-in-ottawa", "/projects/belong-in-ottawa-fr", "/projects/food-insecurity-ottawa", "/projects/food-insecurity-ottawa-fr", "/projects/food-money-help", "/ai-sprint", "/learn-with-me", "/poems", "/articles", ...POEMS.map((p) => `/poems/${p.slug}`), ...ARTICLES.map((a) => `/articles/${a.slug}`), "/glute", "/glute/program"];
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map((u) => `  <url><loc>${SITE}${u}</loc></url>`).join("\n")}
@@ -346,6 +402,11 @@ out("public/articles/index.html", articlesIndex());
 ARTICLES.forEach((a) => out(`public/articles/${a.slug}.html`, articlePage(a)));
 out("public/projects/winter-talk.html", winterTalk());
 out("public/projects/ottawa-mental-health.html", dataReport());
+DOC_PAGES.forEach((d) => {
+  out(`public/projects/${d.slug}.html`, docPage(d, "en"));
+  out(`public/projects/${d.slug}-fr.html`, docPage(d, "fr"));
+});
+out("public/projects/food-money-help.html", handoutPage());
 out("public/ai-sprint.html", aiSprint());
 out("public/learn-with-me.html", learnWithMe());
 out("public/404.html", notFound());
