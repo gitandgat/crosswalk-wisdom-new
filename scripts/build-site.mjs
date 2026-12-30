@@ -389,14 +389,15 @@ const WORKSHOP = {
 };
 function workshopPage(lang) {
   const t = WORKSHOP[lang];
+  const colon = lang === "fr" ? "\u00a0:" : ":";
   const fig = (n, i) => `<figure style="margin:20px 0"><img src="${WS_DIR}/s4-${lang}-${n}.jpg" alt="${esc(t.alts[i])}" loading="lazy" style="width:100%;height:auto;border-radius:8px;border:1px solid #e5ded2"></figure>`;
   const body = `<header class="top"><div class="wrap narrow"><span class="topic">${esc(t.topic)}</span><h1>${esc(t.title)}</h1><p>${esc(t.sub)}</p><p class="meta">${NAME} · ${t.meta}</p>${t.lang_link}</div></header>
 <main class="band"><article class="wrap narrow prose">
 <p>${esc(t.intro)}</p>
 <h2>${esc(t.sessions_h)}</h2>
-<ol>${t.sessions.map(([a, b]) => `<li><b>${esc(a)}:</b> ${esc(b)}</li>`).join("")}</ol>
+<ol>${t.sessions.map(([a, b]) => `<li><b>${esc(a)}${colon}</b> ${esc(b)}</li>`).join("")}</ol>
 <h2>${esc(t.design_h)}</h2>
-<ul>${t.design.map(([a, b]) => `<li><b>${esc(a)}:</b> ${esc(b)}</li>`).join("")}</ul>
+<ul>${t.design.map(([a, b]) => `<li><b>${esc(a)}${colon}</b> ${esc(b)}</li>`).join("")}</ul>
 <h2>${esc(t.sample_h)}</h2>
 <p>${esc(t.sample_intro)}</p>
 <h3 style="margin-top:32px">${esc(t.goals_h)}</h3>
