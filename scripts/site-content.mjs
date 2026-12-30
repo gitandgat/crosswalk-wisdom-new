@@ -280,6 +280,20 @@ export const PROJECTS = [
     ],
     live: "/projects/food-money-help",
   },
+  {
+    slug: "small-steps-big-health",
+    topic: "Health education and curriculum design",
+    title: "Small Steps, Big Health: a five-session workshop series",
+    summary:
+      "A free community workshop series on everyday prevention for Ottawa libraries, community health centres and newcomer groups: prevention basics, movement, sleep and stress, connection, and finding your way in Ontario health care. Curriculum, slides, scripts, worksheets and an evaluation, in English and French.",
+    points: [
+      "Five 60-minute sessions, each with a 45-minute version and a hands-on activity",
+      "Built on the Ottawa Charter and checked against Canadian guidelines in December 2026",
+      "A before-and-after check and an exit card so hosts can measure what changed",
+    ],
+    live: "/projects/small-steps-big-health",
+    fr: "/projects/small-steps-big-health-fr",
+  },
 ];
 
 // The winter talk page (/projects/winter-talk). Taken from the talk outline and slides.

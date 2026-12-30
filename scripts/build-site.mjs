@@ -74,7 +74,7 @@ const HERO_SVG = `<svg class="sky" viewBox="0 0 1440 760" preserveAspectRatio="x
 <g transform="translate(1300 360)"><rect x="-5" y="40" width="10" height="200" fill="#2a2d38"/><path d="M-34 -14 L-14 -34 H14 L34 -14 V14 L14 34 H-14 L-34 14Z" fill="#b8322a"/><path d="M-34 -14 L-14 -34 H14 L34 -14 V0 H-34Z" fill="#cf4a3f"/><text y="6" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="15" fill="#fff">STOP</text></g>
 </svg>`;
 
-const LIVE_LABEL = { "winter-talk": "See the talk", "ottawa-mental-health": "Read the report", "belong-in-ottawa": "Read the plan", "food-insecurity-ottawa": "Read the brief", "food-money-help": "See the handout" };
+const LIVE_LABEL = { "winter-talk": "See the talk", "ottawa-mental-health": "Read the report", "belong-in-ottawa": "Read the plan", "food-insecurity-ottawa": "Read the brief", "food-money-help": "See the handout", "small-steps-big-health": "See the sample" };
 const projectCard = (p) => `<article class="project"><span>${esc(p.topic)}</span><h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p>
 <ul>${p.points.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
 <div class="links"><a class="btn" href="${esc(p.live)}">${LIVE_LABEL[p.slug] || "Try it"}</a>${p.fr ? `<a class="btn ghost" href="${esc(p.fr)}" lang="fr">En français</a>` : ""}${p.code ? `<a class="btn ghost" href="${esc(p.code)}" rel="noopener">${p.slug === "winter-talk" ? "Files on GitHub" : "Code on GitHub"}</a>` : ""}</div></article>`;
@@ -337,6 +337,84 @@ ${CTA.en}`;
   return page({ title: "Short on money for food? A one-page handout", description: "A plain-language handout in English and French: where to get food in Ottawa this week, and how to get the benefits you may be owed by filing taxes for free.", pathname: "/projects/food-money-help", body, type: "article" });
 }
 
+// Workshop series sample page (/projects/small-steps-big-health and -fr). Files in public/projects/small-steps-big-health/.
+const WS_DIR = "/projects/small-steps-big-health";
+const WORKSHOP = {
+  en: {
+    topic: "Project · Health education and curriculum design", title: "Small Steps, Big Health",
+    sub: "A five-session community workshop series on everyday prevention, in English and French. Sample: Session 4, Connection Is Health.",
+    description: "A free five-session health promotion workshop series for Ottawa community settings, with a curriculum, slides, speaking scripts, worksheets and an evaluation, in English and French.",
+    intro: "Most of what keeps us healthy happens far from a clinic: how we move, sleep, handle stress and stay connected. I wrote this series for libraries, community health centres and newcomer organizations in Ottawa. Each one-hour session gives people one small step they can start the same day, and shows them where to find free, reliable help.",
+    sessions_h: "The five sessions",
+    sessions: [["Stay Well Before You Get Sick", "prevention basics, know your numbers and free cancer screening in Ontario"], ["Move More, Sit Less", "Canada’s 24-Hour Movement Guidelines and a 3-minute desk reset"], ["Sleep and Stress", "sleep helpers, slow breathing and a circle of control"], ["Connection Is Health", "loneliness, belonging and the power of saying hello"], ["Finding Your Way in Ontario Health Care", "OHIP, Health811, pharmacists, family doctors and when to call 911"]],
+    design_h: "How I designed it",
+    design: [["Same rhythm every time", "welcome, why it matters, core ideas, try it together, one small step, questions. 60 minutes, with a 45-minute version marked in every script."], ["Built on the Ottawa Charter", "it works on two of the Charter’s action areas: developing personal skills and strengthening community action."], ["Plain language", "short sentences that are easy to say and easy to follow, with every movement offered seated."], ["Checked sources", "Canadian 24-Hour Movement Guidelines, Canada’s Guidance on Alcohol and Health, Ontario screening programs, Health811, 988 and the Canadian Social Connection Guidelines, all checked in December 2026."], ["Evaluated", "a two-minute before-and-after check of confidence and key facts, an exit card with each person’s small step, and pilot targets a host can report to funders."]],
+    sample_h: "Sample: Session 4, Connection Is Health",
+    sample_intro: "This session starts with a story from my year and a half as a crossing guard, and ends with each person choosing one tiny act of connection for the week.",
+    goals_h: "Learning goals", goals: ["Explain why social connection matters for health.", "Name three kinds of connection: close, everyday and community.", "Choose one easy way to connect this week."],
+    slides_h: "A few slides",
+    alts: ["Title slide: Connection Is Health, Session 4 of Small Steps, Big Health.", "Slide: the crosswalk story. On my first day, nobody waved back. A few months later, almost everyone did.", "Slide: three circles of connection: close, everyday and community.", "Slide: Try it, my connection map, in four numbered steps."],
+    excerpt_h: "From the speaking script",
+    excerpt: ["Before Ottawa, I worked as a crossing guard in Toronto. On my very first day, I smiled and waved at everyone: kids, parents, drivers, people walking their dogs.", "And nobody waved back. Not one person.", "I kept going. Every morning, the same smile, the same “Good morning!” After a few weeks, a few people waved back. After a few months, almost everyone did.", "One day a student handed me a card. It said, “Thank you so much for being kind every morning.” I didn’t do anything big. I just said hello, every day. That’s what today is about: small, everyday connection is good for your health."],
+    handout_h: "The handout", handout: "Participants draw their own connection map in three circles, then name one place they could add a person or a group.", handout_alt: "Worksheet: My connection map, three circles labelled close, everyday and community, with lines to write on.",
+    files_h: "Files for this sample",
+    files: [["Session 4 slides (PDF)", "Session_4_Slides_EN.pdf"], ["Session 4 speaking script (PDF)", "Session_4_Script_EN.pdf"], ["Connection map worksheet (PDF)", "Session_4_Worksheet_Connection_map.pdf"], ["Full curriculum and facilitator guide (PDF)", "00_Curriculum_EN.pdf"]],
+    note: "A health promotion work sample. General health education, not medical advice. Slides and scripts for all five sessions, worksheets and feedback forms exist in English and French.",
+    lang_link: `<a class="lang" href="${WS_DIR}-fr" lang="fr">Lire en français</a>`, meta: "December 2026",
+    cta_h: "Want this series for your group?", cta_p: "I’d be glad to give one session or all five at a library, community health centre, newcomer group or workplace in Ottawa.", cta_b: "Message me on LinkedIn",
+  },
+  fr: {
+    topic: "Projet · Éducation à la santé et conception de programme", title: "Petits pas, grande santé",
+    sub: "Une série de cinq ateliers communautaires sur la prévention au quotidien, en français et en anglais. Exemple : atelier 4, Le lien social, c’est la santé.",
+    description: "Une série gratuite de cinq ateliers de promotion de la santé pour les milieux communautaires d’Ottawa, avec programme, diapositives, textes de l’animateur, fiches et évaluation, en français et en anglais.",
+    intro: "La plupart des choses qui nous gardent en santé se passent loin de la clinique : notre façon de bouger, de dormir, de gérer le stress et de rester en lien avec les autres. J’ai conçu cette série pour les bibliothèques, les centres de santé communautaires et les organismes d’accueil d’Ottawa. Chaque atelier d’une heure propose un petit pas à commencer le jour même et montre où trouver de l’aide gratuite et fiable.",
+    sessions_h: "Les cinq ateliers",
+    sessions: [["Rester en santé avant d’être malade", "les bases de la prévention, connaître ses chiffres et le dépistage gratuit du cancer en Ontario"], ["Bouger plus, rester assis moins", "les Directives canadiennes en matière de mouvement sur 24 heures et une pause active de 3 minutes"], ["Sommeil et stress", "les alliés du sommeil, la respiration lente et le cercle de contrôle"], ["Le lien social, c’est la santé", "solitude, appartenance et le pouvoir d’un simple bonjour"], ["S’orienter dans le système de santé de l’Ontario", "OHIP, Santé811, pharmaciens, médecins de famille et quand appeler le 911"]],
+    design_h: "Comment je l’ai conçue",
+    design: [["Le même rythme chaque fois", "accueil, pourquoi c’est important, idées principales, on essaie ensemble, un petit pas, questions. 60 minutes, avec une version de 45 minutes indiquée dans chaque texte."], ["Fondée sur la Charte d’Ottawa", "elle travaille deux domaines d’action de la Charte : acquérir des aptitudes individuelles et renforcer l’action communautaire."], ["Langage clair", "des phrases courtes, faciles à dire et à suivre, et chaque mouvement offert en position assise."], ["Sources vérifiées", "Directives canadiennes en matière de mouvement sur 24 heures, Repères canadiens sur l’alcool et la santé, programmes de dépistage de l’Ontario, Santé811, 988 et les lignes directrices canadiennes sur le lien social, vérifiés en décembre 2026."], ["Évaluée", "une vérification de deux minutes, avant et après, de la confiance et des faits clés, une carte de sortie avec le petit pas de chaque personne, et des cibles de projet pilote qu’un organisme peut présenter à ses bailleurs de fonds."]],
+    sample_h: "Exemple : atelier 4, Le lien social, c’est la santé",
+    sample_intro: "Cet atelier commence par une histoire tirée de mes dix-huit mois comme brigadier scolaire et se termine quand chaque personne choisit un petit geste de lien pour la semaine.",
+    goals_h: "Objectifs d’apprentissage", goals: ["Expliquer pourquoi le lien social compte pour la santé.", "Nommer trois types de liens : proches, quotidiens et communautaires.", "Choisir une façon facile de créer un lien cette semaine."],
+    slides_h: "Quelques diapositives",
+    alts: ["Diapositive titre : Le lien social, c’est la santé, atelier 4 de Petits pas, grande santé.", "Diapositive : l’histoire du passage piéton. Le premier jour, personne ne m’a salué en retour. Quelques mois plus tard, presque tout le monde le faisait.", "Diapositive : trois cercles de liens : proches, quotidien et communauté.", "Diapositive : On essaie, la carte de mes liens, en quatre étapes numérotées."],
+    excerpt_h: "Extrait du texte de l’animateur",
+    excerpt: ["Avant Ottawa, j’étais brigadier scolaire à Toronto. Mon tout premier jour, j’ai souri et salué tout le monde : les enfants, les parents, les automobilistes, les gens qui promenaient leur chien.", "Et personne ne m’a salué en retour. Pas une seule personne.", "J’ai continué. Chaque matin, le même sourire, le même « Bonjour! ». Après quelques semaines, quelques personnes m’ont salué. Après quelques mois, presque tout le monde le faisait.", "Un jour, une élève m’a donné une carte. C’était écrit : « Merci beaucoup d’être gentil chaque matin. » Je n’avais rien fait de grand. J’avais juste dit bonjour, tous les jours. C’est le sujet d’aujourd’hui : les petits liens de tous les jours sont bons pour la santé."],
+    handout_h: "La fiche", handout: "Les participants dessinent leur carte de liens en trois cercles, puis nomment un endroit où ils pourraient ajouter une personne ou un groupe.", handout_alt: "Fiche : la carte de mes liens, trois cercles nommés proches, quotidien et communauté, avec des lignes pour écrire.",
+    files_h: "Fichiers de cet exemple",
+    files: [["Diapositives de l’atelier 4 (PDF)", "Atelier_4_Diapos_FR.pdf"], ["Texte de l’animateur, atelier 4 (PDF)", "Atelier_4_Texte_FR.pdf"], ["Fiche « La carte de mes liens » (PDF)", "Atelier_4_Fiche_Carte_de_mes_liens.pdf"], ["Programme complet et guide de l’animateur (PDF)", "00_Programme_FR.pdf"]],
+    note: "Un exemple de travail en promotion de la santé. Information générale sur la santé, pas un conseil médical. Les diapositives et les textes des cinq ateliers, les fiches et les formulaires d’appréciation existent en français et en anglais.",
+    lang_link: `<a class="lang" href="${WS_DIR}" lang="en">Read in English</a>`, meta: "décembre 2026",
+    cta_h: "Vous aimeriez offrir cette série à votre groupe?", cta_p: "Je serais heureux d’animer un atelier ou les cinq dans une bibliothèque, un centre de santé communautaire, un organisme pour nouveaux arrivants ou un milieu de travail à Ottawa.", cta_b: "M’écrire sur LinkedIn",
+  },
+};
+function workshopPage(lang) {
+  const t = WORKSHOP[lang];
+  const fig = (n, i) => `<figure style="margin:20px 0"><img src="${WS_DIR}/s4-${lang}-${n}.jpg" alt="${esc(t.alts[i])}" loading="lazy" style="width:100%;height:auto;border-radius:8px;border:1px solid #e5ded2"></figure>`;
+  const body = `<header class="top"><div class="wrap narrow"><span class="topic">${esc(t.topic)}</span><h1>${esc(t.title)}</h1><p>${esc(t.sub)}</p><p class="meta">${NAME} · ${t.meta}</p>${t.lang_link}</div></header>
+<main class="band"><article class="wrap narrow prose">
+<p>${esc(t.intro)}</p>
+<h2>${esc(t.sessions_h)}</h2>
+<ol>${t.sessions.map(([a, b]) => `<li><b>${esc(a)}:</b> ${esc(b)}</li>`).join("")}</ol>
+<h2>${esc(t.design_h)}</h2>
+<ul>${t.design.map(([a, b]) => `<li><b>${esc(a)}:</b> ${esc(b)}</li>`).join("")}</ul>
+<h2>${esc(t.sample_h)}</h2>
+<p>${esc(t.sample_intro)}</p>
+<h3>${esc(t.goals_h)}</h3>
+<ol>${t.goals.map((g) => `<li>${esc(g)}</li>`).join("")}</ol>
+<h3>${esc(t.slides_h)}</h3>
+${[1, 3, 8, 9].map(fig).join("\n")}
+<h3>${esc(t.excerpt_h)}</h3>
+<blockquote style="font-size:19px;line-height:1.5">${t.excerpt.map((p) => `<p>${esc(p)}</p>`).join("")}</blockquote>
+<h3>${esc(t.handout_h)}</h3>
+<p>${esc(t.handout)}</p>
+<figure style="margin:20px auto;max-width:420px"><img src="${WS_DIR}/map-${lang}.jpg" alt="${esc(t.handout_alt)}" loading="lazy" style="width:100%;height:auto;border-radius:8px;border:1px solid #e5ded2"></figure>
+<aside class="sources"><h2>${esc(t.files_h)}</h2><ul>${t.files.map(([a, f]) => `<li><a href="${WS_DIR}/${f}">${esc(a)}</a></li>`).join("")}</ul>
+<p>${esc(t.note)}</p></aside>
+</article></main>
+<section class="band dark"><div class="wrap"><h2>${esc(t.cta_h)}</h2><p>${esc(t.cta_p)}</p><div class="btns"><a class="btn" href="${LINKEDIN}" rel="noopener">${esc(t.cta_b)}</a></div></div></section>`;
+  return page({ title: t.title, description: t.description, pathname: lang === "en" ? WS_DIR : `${WS_DIR}-fr`, body, type: "article", lang });
+}
+
 function aiSprint() {
   const body = `<header class="top"><div class="wrap narrow"><span class="topic">Small group · Ottawa</span><h1>Get 5 hours a week back with AI, without losing your voice.</h1><p class="meta">${NAME}</p></div></header>
 <main class="band"><div class="wrap two">
@@ -382,7 +460,7 @@ function notFound() {
 }
 
 function sitemap() {
-  const urls = ["/", "/projects/newcomer-care-finder", "/projects/winter-talk", "/projects/gym-rapport", "/projects/ottawa-mental-health", "/projects/belong-in-ottawa", "/projects/belong-in-ottawa-fr", "/projects/food-insecurity-ottawa", "/projects/food-insecurity-ottawa-fr", "/projects/food-money-help", "/ai-sprint", "/learn-with-me", "/poems", "/articles", ...POEMS.map((p) => `/poems/${p.slug}`), ...ARTICLES.map((a) => `/articles/${a.slug}`), "/glute", "/glute/program"];
+  const urls = ["/", "/projects/newcomer-care-finder", "/projects/winter-talk", "/projects/gym-rapport", "/projects/ottawa-mental-health", "/projects/belong-in-ottawa", "/projects/belong-in-ottawa-fr", "/projects/food-insecurity-ottawa", "/projects/food-insecurity-ottawa-fr", "/projects/food-money-help", "/projects/small-steps-big-health", "/projects/small-steps-big-health-fr", "/ai-sprint", "/learn-with-me", "/poems", "/articles", ...POEMS.map((p) => `/poems/${p.slug}`), ...ARTICLES.map((a) => `/articles/${a.slug}`), "/glute", "/glute/program"];
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map((u) => `  <url><loc>${SITE}${u}</loc></url>`).join("\n")}
@@ -407,6 +485,8 @@ DOC_PAGES.forEach((d) => {
   out(`public/projects/${d.slug}-fr.html`, docPage(d, "fr"));
 });
 out("public/projects/food-money-help.html", handoutPage());
+out("public/projects/small-steps-big-health.html", workshopPage("en"));
+out("public/projects/small-steps-big-health-fr.html", workshopPage("fr"));
 out("public/ai-sprint.html", aiSprint());
 out("public/learn-with-me.html", learnWithMe());
 out("public/404.html", notFound());
