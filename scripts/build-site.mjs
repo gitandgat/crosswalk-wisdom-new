@@ -399,13 +399,13 @@ function workshopPage(lang) {
 <ul>${t.design.map(([a, b]) => `<li><b>${esc(a)}:</b> ${esc(b)}</li>`).join("")}</ul>
 <h2>${esc(t.sample_h)}</h2>
 <p>${esc(t.sample_intro)}</p>
-<h3>${esc(t.goals_h)}</h3>
+<h3 style="margin-top:32px">${esc(t.goals_h)}</h3>
 <ol>${t.goals.map((g) => `<li>${esc(g)}</li>`).join("")}</ol>
-<h3>${esc(t.slides_h)}</h3>
+<h3 style="margin-top:32px">${esc(t.slides_h)}</h3>
 ${[1, 3, 8, 9].map(fig).join("\n")}
-<h3>${esc(t.excerpt_h)}</h3>
-<blockquote style="font-size:19px;line-height:1.5">${t.excerpt.map((p) => `<p>${esc(p)}</p>`).join("")}</blockquote>
-<h3>${esc(t.handout_h)}</h3>
+<h3 style="margin-top:32px">${esc(t.excerpt_h)}</h3>
+<blockquote style="font-size:19px;line-height:1.5;margin:16px 0">${t.excerpt.map((p) => `<p>${esc(p)}</p>`).join("")}</blockquote>
+<h3 style="margin-top:32px">${esc(t.handout_h)}</h3>
 <p>${esc(t.handout)}</p>
 <figure style="margin:20px auto;max-width:420px"><img src="${WS_DIR}/map-${lang}.jpg" alt="${esc(t.handout_alt)}" loading="lazy" style="width:100%;height:auto;border-radius:8px;border:1px solid #e5ded2"></figure>
 <aside class="sources"><h2>${esc(t.files_h)}</h2><ul>${t.files.map(([a, f]) => `<li><a href="${WS_DIR}/${f}">${esc(a)}</a></li>`).join("")}</ul>
