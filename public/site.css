@@ -112,3 +112,7 @@ footer p{margin:0 auto 6px}
 .prose th,.prose td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
 .prose th{background:#f3eee5;font-weight:600}
 .top .lang{display:inline-block;margin-top:10px;color:var(--gold);font-weight:600;font-size:15px}
+/* Reserve space for the late-loading sign-up forms so links like /#desk-reset land on the right section */
+.signup{min-height:380px}
+@media(max-width:800px){.signup{min-height:470px}}
+@media(max-width:700px){html{scroll-padding-top:150px}}

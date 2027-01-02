@@ -132,7 +132,7 @@ function home() {
     <p><a href="/learn-with-me">More about learning with me</a> · <a href="/guides/neck-muscle-cheat-sheet.pdf">Or download the cheat sheet now (PDF)</a></p>
     <p><small>Anatomy study support, not treatment advice. You can unsubscribe any time.</small></p>
   </div>
-  <div>
+  <div class="signup">
     <script type="text/javascript" class="encharge-form-embed-script" src="https://resources-app.encharge.io/embed-production.min.js"></script>
     <div class="encharge-form-embed" data-encharge-form-id="5fbb807a-8bee-4237-b9bd-228aff6484fd"></div>
   </div>
@@ -145,7 +145,7 @@ function home() {
     <p><a href="/guides/the-3-minute-desk-reset.pdf">Or download the guide now (PDF)</a></p>
     <p><small>General movement information, not personal medical advice. Stop if anything hurts.</small></p>
   </div>
-  <div>
+  <div class="signup">
     <script type="text/javascript" class="encharge-form-embed-script" src="https://resources-app.encharge.io/embed-production.min.js"></script>
     <div class="encharge-form-embed" data-encharge-form-id="78668027-b6ca-47a1-acde-694844bf5fd3"></div>
   </div>
@@ -158,9 +158,22 @@ function home() {
     <p><a href="/guides/get-more-from-your-next-massage.pdf">Or download the guide now (PDF)</a></p>
     <p><small>General information, not personal medical advice.</small></p>
   </div>
-  <div>
+  <div class="signup">
     <script type="text/javascript" class="encharge-form-embed-script" src="https://resources-app.encharge.io/embed-production.min.js"></script>
     <div class="encharge-form-embed" data-encharge-form-id="81f1c66b-aba7-4467-86d4-d3428c2fe60c"></div>
+  </div>
+</div></section>
+<section id="feel-less-alone" class="band dawn-soft"><div class="wrap two">
+  <div>
+    <h2>Free guide: Feel Less Alone in 14 Days</h2>
+    <p>One small action a day, most of them five minutes or less. It has a 14-day plan, word-for-word scripts for the awkward parts, a tracker, and the sources behind the facts.</p>
+    <p><a href="/guides/feel-less-alone-in-14-days.pdf">Download the guide (PDF, 4 pages)</a></p>
+    <p><small>General information, not personal medical advice. If loneliness comes with feeling hopeless, or with thoughts of hurting yourself, call or text 9-8-8 any time in Canada.</small></p>
+  </div>
+  <div>
+    <h3>Start with two minutes</h3>
+    <p>Pick one person you like but haven’t talked to lately. Send this:</p>
+    <blockquote>“Hey, you crossed my mind today. How are you doing these days?”</blockquote>
   </div>
 </div></section>
 <section id="poems" class="band dawn"><div class="wrap two">
